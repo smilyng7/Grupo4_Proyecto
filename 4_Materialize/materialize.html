@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bazar del Runa | Artesanía Peruana (Materialize)</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+
+  <nav class="brown darken-3">
+    <div class="nav-wrapper container">
+      <a href="#inicio" class="brand-logo">Bazar del Runa</a>
+      <a href="#" data-target="menu-movil" class="sidenav-trigger" aria-label="Abrir menú">
+        <i class="material-icons">menu</i>
+      </a>
+      <ul class="right hide-on-med-and-down">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#productos">Productos</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <ul class="sidenav" id="menu-movil">
+    <li><a href="#inicio">Inicio</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#productos">Productos</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+
+  <header id="inicio" class="section brown lighten-5 center-align">
+    <div class="container">
+      <h1 class="brown-text text-darken-3">Bienvenido al Bazar del Runa</h1>
+      <p class="flow-text">Artesanía peruana hecha a mano</p>
+      <p>Piezas únicas elaboradas por artesanos de Cusco, Ayacucho y Piura. Llevamos la tradición del Perú hasta tu hogar.</p>
+      <a href="#productos" class="waves-effect waves-light btn amber darken-3">Ver productos</a>
+      <a href="#modal-nosotros" class="waves-effect waves-light btn brown modal-trigger">Conócenos</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="nosotros" class="section">
+      <h2 class="brown-text text-darken-3">Quiénes somos</h2>
+      <p>En quechua, <strong>runa</strong> significa «persona». Ese es el corazón de nuestro bazar: detrás de cada chullo, cada retablo y cada vasija hay manos, familias y una historia.</p>
+      <p>Trabajamos directamente con talleres de Cusco, Ayacucho y Piura, apoyando el comercio justo y la tradición artesanal peruana.</p>
+    </section>
+
+    <section id="productos" class="section">
+      <h2 class="brown-text text-darken-3">Nuestros productos</h2>
+      <div class="row">
+        <div class="col s12 m4">
+          <article class="card z-depth-2">
+            <div class="card-image">
+              <img src="../1_css_propio/img/chullo-alpaca.jpg" alt="Chullo de alpaca tejido a mano">
+            </div>
+            <div class="card-content">
+              <span class="card-title">Chullo de alpaca</span>
+              <p class="amber-text text-darken-4"><strong>S/ 45.00</strong></p>
+              <p>Tejido a mano en Cusco con lana de alpaca, cálido y suave.</p>
+            </div>
+            <div class="card-action">
+              <a href="#contacto" class="waves-effect waves-light btn amber darken-3">Comprar</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="col s12 m4">
+          <article class="card z-depth-2">
+            <div class="card-image">
+              <img src="../1_css_propio/img/retablo.jpg" alt="Retablo ayacuchano">
+            </div>
+            <div class="card-content">
+              <span class="card-title">Retablo ayacuchano</span>
+              <p class="amber-text text-darken-4"><strong>S/ 120.00</strong></p>
+              <p>Escenas tradicionales talladas y pintadas por artesanos de Ayacucho.</p>
+            </div>
+            <div class="card-action">
+              <a href="#contacto" class="waves-effect waves-light btn amber darken-3">Comprar</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="col s12 m4">
+          <article class="card z-depth-2">
+            <div class="card-image">
+              <img src="../1_css_propio/img/ceramica.jpg" alt="Cerámica de Chulucanas">
+            </div>
+            <div class="card-content">
+              <span class="card-title">Cerámica de Chulucanas</span>
+              <p class="amber-text text-darken-4"><strong>S/ 80.00</strong></p>
+              <p>Vasija decorativa con el característico acabado negro pulido de Piura.</p>
+            </div>
+            <div class="card-action">
+              <a href="#contacto" class="waves-effect waves-light btn amber darken-3">Comprar</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="section">
+      <h2 class="brown-text text-darken-3">Suscríbete y recibe novedades</h2>
+      <p>Déjanos tu correo para enterarte de nuevas piezas y ofertas del bazar.</p>
+      <form action="#" method="post">
+        <div class="input-field">
+          <input type="email" id="correo" name="correo" required>
+          <label for="correo">Correo electrónico</label>
+        </div>
+        <button class="waves-effect waves-light btn brown" type="submit">Suscribirme</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="page-footer brown darken-3">
+    <div class="container">
+      <p class="center-align">Bazar del Runa · Artesanía peruana · Lima, Perú</p>
+      <p class="center-align">Teléfono: (01) 555-1234 | contacto@bazardelruna.pe</p>
+    </div>
+  </footer>
+
+  <div id="modal-nosotros" class="modal">
+    <div class="modal-content">
+      <h4>Conócenos</h4>
+      <p>Trabajamos con familias artesanas de todo el Perú para acercarte piezas únicas, hechas a mano y con historia.</p>
+    </div>
+    <div class="modal-footer">
+      <a href="#!" class="modal-close waves-effect waves-green btn-flat">Cerrar</a>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      M.AutoInit();
+    });
+  </script>
+</body>
+</html>
