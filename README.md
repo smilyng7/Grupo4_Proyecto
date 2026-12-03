@@ -53,7 +53,7 @@ Las cuatro páginas comparten navegación, bienvenida, presentación del negocio
 ## Integrantes
 
 | Integrante | Usuario de GitHub |
-| •••••••••• | ••••••••••••••••••|
+| ---------- | ----------------- |
 | Yeira | MushuIsHere |
 | Evelyn | smilyng7 |
 | Pilar | Pilxr02 |
