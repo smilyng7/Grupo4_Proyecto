@@ -1,4 +1,4 @@
-# Proyecto | Hojas de Estilo en Cascada Avanzado
+# Proyecto | Bazar del Runa
 
 Proyecto académico que compara cuatro versiones de la página de inicio de **Bazar del Runa**, una tienda ficticia de artesanía peruana: CSS propio, Bootstrap 5, Tailwind CSS y Materialize.
 
@@ -31,7 +31,7 @@ Las cuatro páginas comparten navegación, bienvenida, presentación del negocio
 - **Tailwind CSS:** estilos mediante clases de utilidad y breakpoints responsivos.
 - **Materialize:** rejilla, tarjetas y componentes interactivos, como el menú lateral y el modal.
 
-## Cómo revisar el proyecto
+## ¿Cómo revisar el proyecto?
 
 1. Abre en un navegador el archivo HTML de la versión que deseas revisar:
    - CSS propio: `1_css_propio/index.html`
@@ -40,7 +40,8 @@ Las cuatro páginas comparten navegación, bienvenida, presentación del negocio
    - Materialize: `4_materialize/materialize.html`
 2. Reduce el ancho de la ventana para observar la adaptación de la galería y la navegación.
 
-Las versiones de Bootstrap, Tailwind CSS y Materialize cargan sus frameworks desde CDN y requieren conexión a internet. La versión con CSS propio utiliza recursos locales. Los formularios son demostrativos y no envían información a un servidor.
+> [!Note]
+> Las versiones de Bootstrap, Tailwind CSS y Materialize cargan sus frameworks desde CDN y requieren conexión a internet. La versión con CSS propio utiliza recursos locales. Los formularios son demostrativos y no envían información a un servidor.
 
 ## Recursos y convenciones
 
