@@ -10,6 +10,7 @@
 
   <!-- Materialize 1.0.0 incorpora los prefijos de navegador y los estilos del sitio. -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+  <link rel="preload" as="image" href="banner.png">
   <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
 </head>
 
@@ -34,7 +35,7 @@
 
         <ul class="right hide-on-med-and-down">
           <li><a href="#nosotros">Nosotros</a></li>
-          <li><a href="#promociones">Promociones</a></li>
+          <li><a href="#promociones">Ofertas</a></li>
           <li><a href="#productos">Catálogo</a></li>
           <li><a href="#contacto">Contacto</a></li>
           <li>
@@ -44,9 +45,7 @@
             </a>
           </li>
           <li>
-            <a href="#modal-cuenta" class="modal-trigger" aria-label="Acceso a clientes">
-              <i class="material-icons" aria-hidden="true">person_outline</i>
-            </a>
+            <a href="#modal-cuenta" class="modal-trigger">Mi cuenta</a>
           </li>
         </ul>
       </div>
@@ -153,39 +152,35 @@
   </ul>
 
   <main>
-    <!-- Portada: el contenido queda sobre un fondo sólido con contraste estable. -->
-    <section id="inicio" class="red darken-4 amber-text text-lighten-5 scrollspy no-autoinit"
-      aria-labelledby="titulo-inicio">
-      <div class="container section">
-        <div class="row">
-          <div class="col s12 m4 push-m8 center-align">
-            <div class="section">
-              <canvas data-sello width="160" height="160" class="circle z-depth-2" aria-hidden="true" hidden></canvas>
-              <img data-logo-original src="../1_css_propio/img/logo-artesania.jpg" alt="" width="160"
-                class="responsive-img">
-            </div>
-          </div>
+    <!-- Portada: parallax-container aporta el marco y la capa parallax coloca la foto detrás del contenido. -->
+    <section id="inicio" class="scrollspy no-autoinit amber-text text-lighten-5" aria-labelledby="titulo-inicio">
+      <div class="parallax-container valign-wrapper">
+        <!-- El marrón es el respaldo mientras carga la foto o si el navegador no puede dibujar el lienzo. -->
+        <div class="parallax brown darken-4 no-autoinit" aria-hidden="true">
+          <canvas id="fondo-portada" data-imagen="banner.png" width="1" height="1"></canvas>
+        </div>
 
-          <div class="col s12 m8 pull-m4">
-            <h1 id="titulo-inicio"><strong>Bazar del Runa</strong></h1>
-            <p class="flow-text amber-text text-lighten-3">Artesanía peruana hecha a mano</p>
-            <p>Piezas de talleres peruanos que llevan nuestra tradición hasta tu hogar.</p>
-            <div class="section">
-              <a href="#productos" class="btn amber darken-2 brown-text text-darken-4 waves-effect waves-light z-depth-1">
-                Ver catálogo
-              </a>
-              <a href="#nosotros" data-target="modal-nosotros"
-                class="btn-flat amber-text text-lighten-3 waves-effect modal-trigger">
-                Conócenos
-              </a>
+        <div class="container center-align">
+          <div class="row">
+            <div class="col s12 m10 offset-m1 l8 offset-l2">
+              <canvas data-sello width="118" height="118" class="circle z-depth-3" aria-hidden="true" hidden></canvas>
+              <img data-logo-original src="../1_css_propio/img/logo-artesania.jpg" alt="" width="118"
+                class="responsive-img">
+              <h1 id="titulo-inicio"><strong>Bazar del Runa</strong></h1>
+              <p class="flow-text amber-text text-lighten-3"><strong>Artesanía peruana hecha a mano</strong></p>
+              <p>Textiles, cerámica y piezas que traen la tradición de nuestros talleres a tu hogar.</p>
+              <div class="section">
+                <a href="#productos" class="btn amber darken-2 brown-text text-darken-4 waves-effect waves-light z-depth-2">
+                  Ver catálogo
+                </a>
+                <a href="#nosotros" data-target="modal-nosotros"
+                  class="btn brown darken-4 amber-text text-lighten-3 waves-effect waves-light modal-trigger">
+                  Conócenos
+                </a>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-
-      <div class="valign-wrapper">
-        <img src="banner.png" alt="Textiles y artesanías de un mercado peruano" width="2172" height="724"
-          class="responsive-img" fetchpriority="high">
       </div>
     </section>
 
@@ -217,12 +212,12 @@
       </div>
     </section>
 
+    <!-- Historia y oficios: desde 601 px la foto acompaña el texto y las tres tarjetas comparten una fila. -->
     <section id="nosotros" class="section amber lighten-4 scrollspy no-autoinit" aria-labelledby="titulo-nosotros">
       <div class="container section">
-        <h2 id="titulo-nosotros" class="center-align red-text text-darken-4">Quiénes somos</h2>
-
         <div class="row">
-          <div class="col s12 m10 offset-m1 center-align">
+          <div class="col s12 m6">
+            <h2 id="titulo-nosotros" class="red-text text-darken-4">Quiénes somos</h2>
             <p class="flow-text">
               En quechua, <strong>runa</strong> significa «persona».
               Detrás de cada chullo, retablo y vasija hay manos, familias y una historia.
@@ -233,138 +228,183 @@
               reciba un pago justo por su trabajo.
             </p>
           </div>
+
+          <div class="col s12 m6">
+            <figure class="card brown darken-4 amber-text text-lighten-5 z-depth-2">
+              <div class="card-image">
+                <img src="../1_css_propio/img/vasijas.jpg" alt="Cántaros de arcilla con motivos geométricos pintados"
+                  width="800" height="600" class="responsive-img" loading="lazy">
+              </div>
+              <figcaption class="card-content">
+                <a href="#pieza-cantaros" class="amber-text text-lighten-3">
+                  Cántaros ceremoniales amazónicos
+                </a>
+              </figcaption>
+            </figure>
+          </div>
         </div>
 
-        <div class="row center-align">
-          <div class="col s12 m4">
-            <article class="card white z-depth-1">
-              <div class="card-content">
-                <i class="material-icons teal-text text-darken-3" aria-hidden="true">history</i>
-                <h3 class="flow-text red-text text-darken-4"><strong>Tradición</strong></h3>
-                <p>Técnicas heredadas de generación en generación.</p>
-              </div>
-            </article>
-          </div>
-          <div class="col s12 m4">
-            <article class="card white z-depth-1">
-              <div class="card-content">
-                <i class="material-icons pink-text text-darken-4" aria-hidden="true">people_outline</i>
-                <h3 class="flow-text red-text text-darken-4"><strong>Comunidad</strong></h3>
-                <p>Compramos directamente a los talleres artesanales.</p>
-              </div>
-            </article>
-          </div>
-          <div class="col s12 m4">
-            <article class="card white z-depth-1">
-              <div class="card-content">
-                <i class="material-icons amber-text text-darken-4" aria-hidden="true">star_outline</i>
-                <h3 class="flow-text red-text text-darken-4"><strong>Calidad</strong></h3>
-                <p>Piezas de alpaca, arcilla y otros materiales nobles.</p>
-              </div>
-            </article>
+        <div class="section">
+          <h3 class="red-text text-darken-4">Explora por oficio</h3>
+
+          <div class="row">
+            <div class="col s12 m4">
+              <article class="card white hoverable z-depth-1">
+                <div class="card-image">
+                  <img src="../1_css_propio/img/chullo-alpaca.jpg" alt="Chullo tejido con guardas andinas"
+                    width="1200" height="1200" class="responsive-img" loading="lazy">
+                </div>
+                <div class="card-content teal darken-4 amber-text text-lighten-5">
+                  <h4 class="flow-text"><strong>Textilería</strong></h4>
+                  <p>Técnicas de tejido heredadas de generación en generación.</p>
+                </div>
+                <div class="card-action">
+                  <a href="#pieza-chullo" class="red-text text-darken-4 waves-effect">Ver chullo</a>
+                </div>
+              </article>
+            </div>
+
+            <div class="col s12 m4">
+              <article class="card white hoverable z-depth-1">
+                <div class="card-image">
+                  <img src="../1_css_propio/img/lupaca.jpg" alt="Cesta de fibras multicolores en forma de ave"
+                    width="754" height="751" class="responsive-img" loading="lazy">
+                </div>
+                <div class="card-content red darken-4 amber-text text-lighten-5">
+                  <h4 class="flow-text"><strong>Cestería</strong></h4>
+                  <p>Fibras vegetales trenzadas a mano por talleres artesanales.</p>
+                </div>
+                <div class="card-action">
+                  <a href="#pieza-cesta" class="red-text text-darken-4 waves-effect">Ver cesta</a>
+                </div>
+              </article>
+            </div>
+
+            <div class="col s12 m4">
+              <article class="card white hoverable z-depth-1">
+                <div class="card-image">
+                  <img src="../1_css_propio/img/torito.jpg" alt="Dos toritos de Pucará pintados con flores de colores"
+                    width="512" height="512" class="responsive-img" loading="lazy">
+                </div>
+                <div class="card-content brown darken-4 amber-text text-lighten-5">
+                  <h4 class="flow-text"><strong>Cerámica</strong></h4>
+                  <p>Figuras de arcilla modeladas y pintadas a mano.</p>
+                </div>
+                <div class="card-action">
+                  <a href="#pieza-torito" class="red-text text-darken-4 waves-effect">Ver torito</a>
+                </div>
+              </article>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Promociones: la lista conserva los precios cuando no se inicializa el carrusel. -->
-    <section id="promociones" class="section teal darken-4 amber-text text-lighten-5 center-align scrollspy no-autoinit"
+    <section id="promociones" class="section teal darken-4 amber-text text-lighten-5 scrollspy no-autoinit"
       aria-labelledby="titulo-promociones">
       <div class="container section" id="banner-promociones">
-        <h2 id="titulo-promociones" class="amber-text text-lighten-3">Promociones del bazar</h2>
-        <p class="flow-text">20 % de descuento en toda la colección artesanal.</p>
-
-        <div id="promociones-resumen" class="row">
-          <div class="col s12 m8 offset-m2 l6 offset-l3">
-            <ul class="collection brown-text text-darken-4">
-              <li class="collection-item">Chullo de alpaca · <strong>S/ 36.00</strong></li>
-              <li class="collection-item">Retablo ayacuchano · <strong>S/ 96.00</strong></li>
-              <li class="collection-item">Torito de Pucará · <strong>S/ 52.00</strong></li>
-            </ul>
-          </div>
-        </div>
-
-        <div id="promociones-interactivas" hidden>
-          <div id="slider-promociones" class="carousel no-autoinit" role="region" aria-roledescription="carrusel"
-            aria-label="Productos destacados">
-
-            <div class="carousel-item" role="group" aria-roledescription="diapositiva"
-              aria-label="1 de 3: chullo de alpaca">
-              <div class="card white z-depth-2">
-                <div class="card-content center-align">
-                  <p>
-                    <img src="../1_css_propio/img/chullo-alpaca.jpg" alt="Chullo de alpaca con motivos andinos"
-                      width="140" class="responsive-img">
-                  </p>
-                  <h6 class="red-text text-darken-4">
-                    <strong>Chullo de alpaca</strong>
-                  </h6>
-                  <p class="grey-text text-darken-2"><del>S/ 45.00</del></p>
-                  <p class="red-text text-darken-4"><strong>S/ 36.00</strong></p>
-                </div>
-              </div>
-            </div>
-
-            <div class="carousel-item" role="group" aria-roledescription="diapositiva"
-              aria-label="2 de 3: retablo ayacuchano" aria-hidden="true" inert>
-              <div class="card white z-depth-2">
-                <div class="card-content center-align">
-                  <p>
-                    <img src="../1_css_propio/img/retablo.jpg" alt="Retablo ayacuchano abierto" width="140"
-                      class="responsive-img">
-                  </p>
-                  <h6 class="red-text text-darken-4">
-                    <strong>Retablo ayacuchano</strong>
-                  </h6>
-                  <p class="grey-text text-darken-2"><del>S/ 120.00</del></p>
-                  <p class="red-text text-darken-4"><strong>S/ 96.00</strong></p>
-                </div>
-              </div>
-            </div>
-
-            <div class="carousel-item" role="group" aria-roledescription="diapositiva"
-              aria-label="3 de 3: torito de Pucará" aria-hidden="true" inert>
-              <div class="card white z-depth-2">
-                <div class="card-content center-align">
-                  <p>
-                    <img src="../1_css_propio/img/torito.jpg" alt="Torito de Pucará pintado a mano" width="140"
-                      class="responsive-img">
-                  </p>
-                  <h6 class="red-text text-darken-4">
-                    <strong>Torito de Pucará</strong>
-                  </h6>
-                  <p class="grey-text text-darken-2"><del>S/ 65.00</del></p>
-                  <p class="red-text text-darken-4"><strong>S/ 52.00</strong></p>
-                </div>
+        <div class="row">
+          <div class="col s12 l5">
+            <div class="section">
+              <h2 id="titulo-promociones" class="amber-text text-lighten-3">Promociones del bazar</h2>
+              <p class="flow-text"><strong>20 % de descuento</strong> en toda la colección artesanal.</p>
+              <div class="section">
+                <a href="#productos" class="btn amber darken-2 brown-text text-darken-4 waves-effect waves-light">
+                  Ver colección
+                </a>
               </div>
             </div>
           </div>
 
-          <p id="promo-estado" class="amber-text text-lighten-3" aria-live="off" aria-atomic="true">1 / 3</p>
+          <div class="col s12 l7 center-align">
+            <div id="promociones-resumen" class="row">
+              <div class="col s12 m10 offset-m1">
+                <ul class="collection brown-text text-darken-4">
+                  <li class="collection-item">Chullo de alpaca · <strong>S/ 36.00</strong></li>
+                  <li class="collection-item">Retablo ayacuchano · <strong>S/ 96.00</strong></li>
+                  <li class="collection-item">Torito de Pucará · <strong>S/ 52.00</strong></li>
+                </ul>
+              </div>
+            </div>
 
-          <p>
-            <button id="promo-anterior" type="button" class="btn-floating amber darken-2 waves-effect waves-light"
-              aria-label="Promoción anterior" aria-controls="slider-promociones">
-              <i class="material-icons brown-text text-darken-4" aria-hidden="true">chevron_left</i>
-            </button>
+            <div id="promociones-interactivas" hidden>
+              <div id="slider-promociones" class="carousel no-autoinit" role="region" aria-roledescription="carrusel"
+                aria-label="Productos destacados">
 
-            <button id="promo-pausa" type="button" class="btn-flat amber-text text-lighten-3 waves-effect"
-              aria-pressed="false" aria-controls="slider-promociones">
-              Pausar
-            </button>
+                <div class="carousel-item" role="group" aria-roledescription="diapositiva"
+                  aria-label="1 de 3: chullo de alpaca">
+                  <div class="card white z-depth-2">
+                    <div class="card-content center-align">
+                      <p>
+                        <img src="../1_css_propio/img/chullo-alpaca.jpg" alt="Chullo de alpaca con motivos andinos"
+                          width="140" class="responsive-img">
+                      </p>
+                      <h6 class="red-text text-darken-4">
+                        <strong>Chullo de alpaca</strong>
+                      </h6>
+                      <p class="grey-text text-darken-2"><del>S/ 45.00</del></p>
+                      <p class="red-text text-darken-4"><strong>S/ 36.00</strong></p>
+                    </div>
+                  </div>
+                </div>
 
-            <button id="promo-siguiente" type="button" class="btn-floating amber darken-2 waves-effect waves-light"
-              aria-label="Siguiente promoción" aria-controls="slider-promociones">
-              <i class="material-icons brown-text text-darken-4" aria-hidden="true">chevron_right</i>
-            </button>
-          </p>
+                <div class="carousel-item" role="group" aria-roledescription="diapositiva"
+                  aria-label="2 de 3: retablo ayacuchano" aria-hidden="true" inert>
+                  <div class="card white z-depth-2">
+                    <div class="card-content center-align">
+                      <p>
+                        <img src="../1_css_propio/img/retablo.jpg" alt="Retablo ayacuchano abierto" width="140"
+                          class="responsive-img">
+                      </p>
+                      <h6 class="red-text text-darken-4">
+                        <strong>Retablo ayacuchano</strong>
+                      </h6>
+                      <p class="grey-text text-darken-2"><del>S/ 120.00</del></p>
+                      <p class="red-text text-darken-4"><strong>S/ 96.00</strong></p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="carousel-item" role="group" aria-roledescription="diapositiva"
+                  aria-label="3 de 3: torito de Pucará" aria-hidden="true" inert>
+                  <div class="card white z-depth-2">
+                    <div class="card-content center-align">
+                      <p>
+                        <img src="../1_css_propio/img/torito.jpg" alt="Torito de Pucará pintado a mano" width="140"
+                          class="responsive-img">
+                      </p>
+                      <h6 class="red-text text-darken-4">
+                        <strong>Torito de Pucará</strong>
+                      </h6>
+                      <p class="grey-text text-darken-2"><del>S/ 65.00</del></p>
+                      <p class="red-text text-darken-4"><strong>S/ 52.00</strong></p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <p id="promo-estado" class="amber-text text-lighten-3" aria-live="off" aria-atomic="true">1 / 3</p>
+
+              <p>
+                <button id="promo-anterior" type="button" class="btn-floating amber darken-2 waves-effect waves-light"
+                  aria-label="Promoción anterior" aria-controls="slider-promociones">
+                  <i class="material-icons brown-text text-darken-4" aria-hidden="true">chevron_left</i>
+                </button>
+
+                <button id="promo-pausa" type="button" class="btn-flat amber-text text-lighten-3 waves-effect"
+                  aria-pressed="false" aria-controls="slider-promociones">
+                  Pausar
+                </button>
+
+                <button id="promo-siguiente" type="button" class="btn-floating amber darken-2 waves-effect waves-light"
+                  aria-label="Siguiente promoción" aria-controls="slider-promociones">
+                  <i class="material-icons brown-text text-darken-4" aria-hidden="true">chevron_right</i>
+                </button>
+              </p>
+            </div>
+          </div>
         </div>
-
-        <p>
-          <a href="#productos" class="btn amber darken-2 brown-text text-darken-4 waves-effect waves-light">
-            Ver colección
-          </a>
-        </p>
       </div>
     </section>
 
@@ -377,7 +417,7 @@
         <!-- responsive-img mantiene la proporción de las fotos. Las tarjetas crecen con la descripción. -->
         <div class="row">
           <div class="col s12 m4">
-            <article class="card white hoverable z-depth-1">
+            <article id="pieza-chullo" class="card white hoverable z-depth-1 scrollspy no-autoinit">
               <div class="card-image">
                 <img src="../1_css_propio/img/chullo-alpaca.jpg" alt="Chullo de alpaca tejido a mano"
                   width="1200" height="1200" class="responsive-img" loading="lazy">
@@ -403,7 +443,7 @@
           </div>
 
           <div class="col s12 m4">
-            <article class="card white hoverable z-depth-1">
+            <article id="pieza-torito" class="card white hoverable z-depth-1 scrollspy no-autoinit">
               <div class="card-image">
                 <img src="../1_css_propio/img/torito.jpg" alt="Torito de Pucará decorado a mano"
                   width="512" height="512" class="responsive-img" loading="lazy">
@@ -537,7 +577,7 @@
 
         <div class="row">
           <div class="col s12 m4">
-            <article class="card white hoverable z-depth-1">
+            <article id="pieza-cesta" class="card white hoverable z-depth-1 scrollspy no-autoinit">
               <div class="card-image">
                 <img src="../1_css_propio/img/lupaca.jpg" alt="Cesta en forma de ave tejida en fibras vegetales"
                   width="754" height="751" class="responsive-img" loading="lazy">
@@ -589,7 +629,7 @@
           </div>
 
           <div class="col s12 m4">
-            <article class="card white hoverable z-depth-1">
+            <article id="pieza-cantaros" class="card white hoverable z-depth-1 scrollspy no-autoinit">
               <div class="card-image">
                 <img src="../1_css_propio/img/vasijas.jpg" alt="Cántaros ceremoniales amazónicos pintados a mano"
                   width="800" height="600" class="responsive-img" loading="lazy">
@@ -825,72 +865,75 @@
     </div>
   </div>
 
-  <!-- MODAL DE INGRESO Y REGISTRO -->
-  <div id="modal-cuenta" class="modal amber lighten-5" role="dialog" aria-modal="true" aria-labelledby="cuenta-titulo">
+  <!-- Cuenta: la fotografía acompaña el formulario desde 993 px. Las pestañas se ajustan al abrir el modal. -->
+  <div id="modal-cuenta" class="modal no-autoinit amber lighten-5" role="dialog" aria-modal="true"
+    aria-labelledby="cuenta-titulo">
     <div class="modal-content">
       <div class="right-align">
-        <button type="button" class="modal-close btn-flat red-text text-darken-4 waves-effect"
+        <button type="button" class="modal-close btn-flat no-padding red-text text-darken-4 waves-effect"
           aria-label="Cerrar acceso a clientes">
           <i class="material-icons" aria-hidden="true">close</i>
         </button>
       </div>
 
       <div class="row">
-        <div class="col s12 l4">
-          <aside class="card-panel brown darken-4 amber-text text-lighten-5 center-align z-depth-1">
-            <p>
-              <canvas data-sello width="144" height="144" class="circle z-depth-1" aria-hidden="true" hidden></canvas>
-              <img data-logo-original src="../1_css_propio/img/logo-artesania.jpg" alt="" width="144"
+        <div class="col l5 hide-on-med-and-down">
+          <aside class="card brown darken-4 amber-text text-lighten-5 z-depth-2">
+            <div class="card-image">
+              <img src="../1_css_propio/img/pilares.jpg" alt="Cerámica peruana con girasoles y mariposas en relieve"
+                width="960" height="720" class="responsive-img" loading="lazy">
+            </div>
+            <div class="card-content">
+              <canvas data-sello width="60" height="60" class="circle z-depth-1" aria-hidden="true" hidden></canvas>
+              <img data-logo-original src="../1_css_propio/img/logo-artesania.jpg" alt="" width="60"
                 class="responsive-img">
-            </p>
-
-            <p class="amber-text text-lighten-2">
-              <strong>Tradición que se viste</strong>
-            </p>
-
-            <div class="divider amber darken-2"></div>
-
-            <p>
-              <img src="../1_css_propio/img/chullo-alpaca.jpg" alt="Detalle de textilería andina" width="140"
-                class="responsive-img">
-            </p>
-
-            <p>Textiles, color y oficio artesanal. Una conexión con nuestras raíces.</p>
+              <span class="card-title amber-text text-lighten-3"><strong>Bazar del Runa</strong></span>
+              <p>Textiles y cerámica de talleres peruanos.</p>
+            </div>
           </aside>
         </div>
 
-        <div class="col s12 l8">
-          <h2 id="cuenta-titulo" class="flow-text red-text text-darken-4">
-            Iniciar sesión
-          </h2>
+        <div class="col s12 l7">
+          <h2 id="cuenta-titulo" class="red-text text-darken-4">Mi cuenta</h2>
+          <p>Ingresa o crea una cuenta en el espacio de clientes del bazar.</p>
 
-          <p>Bienvenido al espacio de clientes del Bazar del Runa.</p>
+          <ul id="cuenta-pestanas" class="tabs tabs-fixed-width tabs-transparent teal darken-4 z-depth-1 no-autoinit"
+            aria-label="Opciones de cuenta">
+            <li class="tab">
+              <a id="mostrar-ingreso" class="active no-padding" href="#form-ingreso" aria-current="true">
+                Iniciar sesión
+              </a>
+            </li>
+            <li class="tab">
+              <a id="mostrar-registro" class="no-padding" href="#form-registro">Crear cuenta</a>
+            </li>
+          </ul>
 
-          <p id="cuenta-aviso" class="red-text text-darken-4" role="status" aria-live="polite"></p>
-
-          <form id="form-ingreso" action="#" method="post">
+          <form id="form-ingreso" class="section" action="#" method="post">
             <div class="input-field">
-              <i class="material-icons prefix" aria-hidden="true">email</i>
+              <i class="material-icons prefix teal-text text-darken-4" aria-hidden="true">email</i>
               <input id="ingreso-correo" name="correo" type="email" autocomplete="email" required>
-              <label for="ingreso-correo">Correo electrónico</label>
+              <label for="ingreso-correo" class="brown-text text-darken-4">Correo electrónico</label>
             </div>
 
-            <div class="input-field">
-              <i class="material-icons prefix" aria-hidden="true">lock_outline</i>
-              <input id="ingreso-contrasena" name="contrasena" type="password" autocomplete="current-password" required>
-              <label for="ingreso-contrasena">Contraseña</label>
+            <div class="row valign-wrapper">
+              <div class="input-field col s10">
+                <i class="material-icons prefix teal-text text-darken-4" aria-hidden="true">lock_outline</i>
+                <input id="ingreso-contrasena" name="contrasena" type="password" autocomplete="current-password"
+                  required>
+                <label for="ingreso-contrasena" class="brown-text text-darken-4">Contraseña</label>
+              </div>
+              <div class="col s2 center-align">
+                <button type="button" class="btn-flat no-padding waves-effect teal-text text-darken-4"
+                  data-ver-clave="ingreso-contrasena" aria-label="Mostrar contraseña" aria-pressed="false">
+                  <i class="material-icons" aria-hidden="true">visibility</i>
+                </button>
+              </div>
             </div>
-
-            <p class="right-align">
-              <button type="button" class="btn-flat waves-effect brown-text text-darken-4"
-                data-ver-clave="ingreso-contrasena" aria-label="Mostrar contraseña" aria-pressed="false">
-                <i class="material-icons" aria-hidden="true">visibility</i>
-              </button>
-            </p>
 
             <p>
               <label>
-                <input id="recordarme" type="checkbox" name="recordarme">
+                <input id="recordarme" type="checkbox" name="recordarme" class="filled-in">
                 <span class="brown-text text-darken-4">Recordarme</span>
               </label>
             </p>
@@ -901,82 +944,63 @@
               </a>
             </p>
 
-            <p>
+            <div class="section no-pad-bot">
               <button type="submit" class="btn red darken-4 waves-effect waves-light z-depth-1">
+                <i class="material-icons right" aria-hidden="true">arrow_forward</i>
                 Ingresar
               </button>
-            </p>
+            </div>
+          </form>
 
-            <p>¿Aún no tienes cuenta?</p>
-            <button id="mostrar-registro" type="button" class="btn-flat red-text text-darken-4 waves-effect">
+          <form id="form-registro" class="section" action="#" method="post">
+            <div class="input-field">
+              <i class="material-icons prefix teal-text text-darken-4" aria-hidden="true">person_outline</i>
+              <input id="registro-nombre" name="nombre" type="text" autocomplete="name" minlength="2" required>
+              <label for="registro-nombre" class="brown-text text-darken-4">Nombre completo</label>
+            </div>
+
+            <div class="input-field">
+              <i class="material-icons prefix teal-text text-darken-4" aria-hidden="true">email</i>
+              <input id="registro-correo" name="correo" type="email" autocomplete="email" required>
+              <label for="registro-correo" class="brown-text text-darken-4">Correo electrónico</label>
+            </div>
+
+            <div class="row valign-wrapper">
+              <div class="input-field col s10">
+                <i class="material-icons prefix teal-text text-darken-4" aria-hidden="true">lock_outline</i>
+                <input id="registro-contrasena" name="contrasena" type="password" autocomplete="new-password"
+                  minlength="8" aria-describedby="ayuda-clave" required>
+                <label for="registro-contrasena" class="brown-text text-darken-4">Contraseña</label>
+                <span id="ayuda-clave" class="helper-text">Mínimo 8 caracteres.</span>
+              </div>
+              <div class="col s2 center-align">
+                <button type="button" class="btn-flat no-padding waves-effect teal-text text-darken-4"
+                  data-ver-clave="registro-contrasena" aria-label="Mostrar contraseña" aria-pressed="false">
+                  <i class="material-icons" aria-hidden="true">visibility</i>
+                </button>
+              </div>
+            </div>
+
+            <div class="input-field">
+              <i class="material-icons prefix teal-text text-darken-4" aria-hidden="true">lock</i>
+              <input id="registro-confirmacion" name="confirmacion" type="password" autocomplete="new-password"
+                minlength="8" required>
+              <label for="registro-confirmacion" class="brown-text text-darken-4">Confirmar contraseña</label>
+            </div>
+
+            <button type="submit" class="btn red darken-4 waves-effect waves-light z-depth-1">
+              <i class="material-icons right" aria-hidden="true">person_add</i>
               Crear cuenta
             </button>
           </form>
 
-          <form id="form-registro" action="#" method="post" hidden>
-            <div class="input-field">
-              <i class="material-icons prefix" aria-hidden="true">person_outline</i>
-              <input id="registro-nombre" name="nombre" type="text" autocomplete="name" minlength="2" required>
-              <label for="registro-nombre">Nombre completo</label>
-            </div>
-
-            <div class="input-field">
-              <i class="material-icons prefix" aria-hidden="true">email</i>
-              <input id="registro-correo" name="correo" type="email" autocomplete="email" required>
-              <label for="registro-correo">Correo electrónico</label>
-            </div>
-
-            <div class="input-field">
-              <i class="material-icons prefix" aria-hidden="true">lock_outline</i>
-              <input id="registro-contrasena" name="contrasena" type="password" autocomplete="new-password"
-                minlength="8" aria-describedby="ayuda-clave" required>
-              <label for="registro-contrasena">Contraseña</label>
-              <span id="ayuda-clave" class="helper-text">Mínimo 8 caracteres.</span>
-            </div>
-
-            <p class="right-align">
-              <button type="button" class="btn-flat waves-effect brown-text text-darken-4"
-                data-ver-clave="registro-contrasena" aria-label="Mostrar contraseña" aria-pressed="false">
-                <i class="material-icons" aria-hidden="true">visibility</i>
-              </button>
-            </p>
-
-            <div class="input-field">
-              <i class="material-icons prefix" aria-hidden="true">lock</i>
-              <input id="registro-confirmacion" name="confirmacion" type="password" autocomplete="new-password"
-                minlength="8" required>
-              <label for="registro-confirmacion">Confirmar contraseña</label>
-            </div>
-
-            <p>
-              <button type="submit" class="btn red darken-4 waves-effect waves-light z-depth-1">
-                Crear cuenta
-              </button>
-            </p>
-
-            <p>¿Ya tienes cuenta?</p>
-            <button id="mostrar-ingreso" type="button" class="btn-flat red-text text-darken-4 waves-effect">
-              Iniciar sesión
-            </button>
-          </form>
-
-          <div class="section">
-            <div class="divider"></div>
-            <p class="grey-text text-darken-2">
-              <small>
-                Prototipo académico: el acceso y el registro son demostrativos.
-                No se guardan contraseñas ni se crean cuentas.
-              </small>
-            </p>
-          </div>
+          <p id="cuenta-aviso" class="red-text text-darken-4" role="status"></p>
+          <div class="divider amber darken-2"></div>
+          <p class="grey-text text-darken-2">
+            <small>Demostración académica. El acceso y el registro se simulan en esta página.</small>
+          </p>
         </div>
       </div>
-    </div>
-
-    <div class="modal-footer amber lighten-5">
-      <button type="button" class="modal-close btn-flat waves-effect red-text text-darken-4">
-        Cerrar
-      </button>
     </div>
   </div>
 
@@ -984,6 +1008,45 @@
 
   <script>
     document.addEventListener('DOMContentLoaded', function () {
+      // El lienzo recorta la foto al tamaño de la portada y aplica un velo oscuro al dibujarla.
+      const fondoPortada = document.getElementById('fondo-portada');
+      const marcoPortada = fondoPortada.parentElement;
+      const imagenPortada = new Image();
+      const contextoPortada = fondoPortada.getContext('2d');
+
+      if (contextoPortada) {
+        function dibujarPortada() {
+          const ancho = marcoPortada.clientWidth;
+          const alto = marcoPortada.clientHeight;
+          if (!ancho || !alto) return;
+
+          const escala = Math.max(ancho / imagenPortada.naturalWidth, alto / imagenPortada.naturalHeight);
+          const anchoRecorte = ancho / escala;
+          const altoRecorte = alto / escala;
+          const x = (imagenPortada.naturalWidth - anchoRecorte) / 2;
+          const y = (imagenPortada.naturalHeight - altoRecorte) / 2;
+
+          fondoPortada.width = ancho;
+          fondoPortada.height = alto;
+          contextoPortada.drawImage(imagenPortada, x, y, anchoRecorte, altoRecorte, 0, 0, ancho, alto);
+          contextoPortada.fillStyle = 'rgba(22, 13, 10, 0.48)';
+          contextoPortada.fillRect(0, 0, ancho, alto);
+        }
+
+        imagenPortada.addEventListener('load', () => {
+          dibujarPortada();
+
+          if (window.ResizeObserver) {
+            const observador = new ResizeObserver(dibujarPortada);
+            observador.observe(marcoPortada);
+          } else {
+            window.addEventListener('resize', dibujarPortada);
+          }
+        }, { once: true });
+
+        imagenPortada.src = fondoPortada.dataset.imagen;
+      }
+
       // El JPG local es el respaldo. Cuando se carga, reutilizamos el recorte cuadrado del sello.
       const logoOriginal = document.querySelector('[data-logo-original]');
       const dibujarSellos = () => {
@@ -1190,26 +1253,21 @@
         });
       });
 
-      function mostrarFormularioCuenta(esRegistro) {
-        ingreso.hidden = esRegistro;
-        registro.hidden = !esRegistro;
-
-        porId('cuenta-titulo').textContent =
-          esRegistro ? 'Crear cuenta' : 'Iniciar sesión';
-
-        avisoCuenta.textContent = '';
-        M.updateTextFields();
-        ocultarClaves();
-
-        porId(esRegistro ? 'registro-nombre' : 'ingreso-correo').focus();
-      }
-
-      porId('mostrar-registro').addEventListener('click', () => {
-        mostrarFormularioCuenta(true);
+      const pestanasCuenta = M.Tabs.init(porId('cuenta-pestanas'), {
+        onShow: formulario => {
+          const esRegistro = formulario === registro;
+          porId('mostrar-ingreso').setAttribute('aria-current', String(!esRegistro));
+          porId('mostrar-registro').setAttribute('aria-current', String(esRegistro));
+          avisoCuenta.textContent = '';
+          ocultarClaves();
+          M.updateTextFields();
+        }
       });
 
-      porId('mostrar-ingreso').addEventListener('click', () => {
-        mostrarFormularioCuenta(false);
+      // El indicador se mide cuando el modal ya tiene un ancho visible.
+      M.Modal.init(porId('modal-cuenta'), {
+        onOpenEnd: () => pestanasCuenta.updateTabIndicator(),
+        onCloseStart: ocultarClaves
       });
 
       porId('recuperar-contrasena').addEventListener('click', evento => {
