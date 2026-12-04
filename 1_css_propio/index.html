@@ -3,9 +3,8 @@
 
 <head>
     <meta charset="UTF-8">
-    <!-- Necesario para que la media query de celulares funcione -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bazar del Runa | Artesanía Peruana</title>
+    <title>Iniciar sesión | Bazar del Runa</title>
     <link rel="icon" type="image/jpeg" href="img/logo-artesania.jpg">
     <link rel="stylesheet" href="css/estilo.css">
 </head>
@@ -15,125 +14,48 @@
     <!-- 1. BARRA DE NAVEGACIÓN -->
     <header class="barra">
         <nav class="barra__interior contenedor">
-            <a href="#inicio" class="barra__marca">
+            <a href="index.html" class="barra__marca">
                 <span class="logo-recorte logo-recorte--barra">
                     <img src="img/logo-artesania.jpg" alt="">
                 </span>
                 <span>Bazar del Runa</span>
             </a>
             <ul class="barra__enlaces">
-                <li><a href="#inicio">Inicio</a></li>
-                <li><a href="#nosotros">Nosotros</a></li>
-                <li><a href="#productos">Productos</a></li>
-                <li><a href="#contacto">Contacto</a></li>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="index.html#nosotros">Nosotros</a></li>
+                <li><a href="index.html#productos">Productos</a></li>
+                <li><a href="index.html#contacto">Contacto</a></li>
+                <li><a href="login.html">Login</a></li>
             </ul>
         </nav>
         <div class="franja"></div>
     </header>
 
     <main>
-        <!-- 2. ENCABEZADO DE BIENVENIDA -->
-        <section class="bienvenida" id="inicio">
+        <!-- ENCABEZADO -->
+        <section class="bienvenida" id="login">
             <div class="contenedor">
                 <span class="logo-recorte logo-recorte--portada">
                     <img src="img/logo-artesania.jpg" alt="Logo del Bazar del Runa: artesanías peruanas">
                 </span>
-                <h1>Bienvenido al Bazar del Runa</h1>
-                <p class="bienvenida__lema">Artesanía peruana hecha a mano</p>
-                <p>Piezas únicas elaboradas por artesanos de Cusco, Ayacucho y Piura.
-                    Llevamos la tradición del Perú hasta tu hogar.</p>
-                <div class="bienvenida__botones">
-                    <a href="#productos" class="boton boton--dorado">Ver productos</a>
-                    <a href="#nosotros" class="boton boton--borde">Conócenos</a>
-                </div>
-            </div>
-        </section>
+                <h1>Iniciar sesión</h1>
+                <p class="bienvenida__lema">Accede a tu cuenta del Bazar del Runa</p>
+                <p>Revisa tus pedidos y guarda tus artesanías favoritas de Cusco, Ayacucho y Piura.</p>
 
-        <!-- Beneficios -->
-        <section class="beneficios">
-            <div class="contenedor beneficios__lista">
-                <div class="beneficio"><strong>100% hecho a mano</strong><span>Cada pieza es única</span></div>
-                <div class="beneficio"><strong>Comercio justo</strong><span>Pagamos precios justos al artesano</span>
-                </div>
-                <div class="beneficio"><strong>Envíos a todo el Perú</strong><span>Lima y provincias</span></div>
-            </div>
-        </section>
-
-        <!-- NOSOTROS -->
-        <section class="seccion seccion--arena" id="nosotros">
-            <div class="contenedor">
-                <h2>Quiénes somos</h2>
-                <div class="nosotros">
-                    <div class="nosotros__texto">
-                        <p>En quechua, <strong>runa</strong> significa «persona». Ese es el corazón de nuestro bazar:
-                            detrás de cada chullo, cada retablo y cada vasija hay manos, familias y una historia.</p>
-                        <p>Trabajamos directamente con talleres de Cusco, Ayacucho y Piura para que el arte peruano
-                            llegue a más personas y el artesano reciba un pago justo por su trabajo.</p>
-                    </div>
-                    <ul class="nosotros__valores">
-                        <li><strong>Tradición</strong> Técnicas heredadas de generación en generación.</li>
-                        <li><strong>Comunidad</strong> Compramos directo a los talleres, sin intermediarios.</li>
-                        <li><strong>Calidad</strong> Materiales nobles: alpaca, arcilla y madera.</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <!-- 3. GALERÍA DE PRODUCTOS (tarjetas) -->
-        <section class="seccion" id="productos">
-            <div class="contenedor">
-                <h2>Nuestros productos</h2>
-
-                <div class="galeria">
-                    <article class="tarjeta">
-                        <div class="tarjeta__imagen tarjeta__imagen--chullo">
-                            <img src="img/chullo-alpaca.jpg" alt="Chullo de alpaca tejido a mano">
-                        </div>
-                        <div class="tarjeta__cuerpo">
-                            <h3>Chullo de alpaca</h3>
-                            <p class="tarjeta__precio">S/ 45.00</p>
-                            <p>Tejido a mano en Cusco con lana de alpaca, cálido y suave.</p>
-                            <a href="#contacto" class="boton">Comprar</a>
-                        </div>
-                    </article>
-
-                    <article class="tarjeta">
-                        <div class="tarjeta__imagen tarjeta__imagen--retablo">
-                            <img src="img/retablo.jpg" alt="Retablo ayacuchano">
-                        </div>
-                        <div class="tarjeta__cuerpo">
-                            <h3>Retablo ayacuchano</h3>
-                            <p class="tarjeta__precio">S/ 120.00</p>
-                            <p>Escenas tradicionales talladas y pintadas por artesanos de Ayacucho.</p>
-                            <a href="#contacto" class="boton">Comprar</a>
-                        </div>
-                    </article>
-
-                    <article class="tarjeta">
-                        <div class="tarjeta__imagen tarjeta__imagen--ceramica">
-                            <img src="img/ceramica.jpg" alt="Cerámica de Chulucanas">
-                        </div>
-                        <div class="tarjeta__cuerpo">
-                            <h3>Cerámica de Chulucanas</h3>
-                            <p class="tarjeta__precio">S/ 80.00</p>
-                            <p>Vasija decorativa con el característico acabado negro pulido de Piura.</p>
-                            <a href="#contacto" class="boton">Comprar</a>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- 4. FORMULARIO DE CONTACTO / SUSCRIPCIÓN -->
-        <section class="seccion seccion--contacto" id="contacto">
-            <div class="contenedor">
-                <h2>Suscríbete y recibe novedades</h2>
-                <p>Déjanos tu correo para enterarte de nuevas piezas y ofertas del bazar.</p>
+                <!-- FORMULARIO DE LOGIN -->
                 <form class="formulario" action="#" method="post">
-                    <label for="correo" class="sr-only">Correo electrónico</label>
-                    <input type="email" id="correo" name="correo" placeholder="tucorreo@ejemplo.com" required>
-                    <button type="submit" class="boton boton--dorado">Suscribirme</button>
+                    <label for="correo-login" class="sr-only">Correo electrónico</label>
+                    <input type="email" id="correo-login" name="correo" placeholder="tucorreo@ejemplo.com" required>
+
+                    <label for="clave-login" class="sr-only">Contraseña</label>
+                    <input type="password" id="clave-login" name="clave" placeholder="Tu contraseña" required>
+
+                    <button type="submit" class="boton boton--dorado">Ingresar</button>
                 </form>
+
+                <div class="bienvenida__botones">
+                    <a href="index.html" class="boton boton--borde">Volver al inicio</a>
+                </div>
             </div>
         </section>
     </main>
@@ -157,5 +79,3 @@
 </body>
 
 </html>
-
-<!-- x -->
