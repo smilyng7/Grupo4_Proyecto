@@ -59,4 +59,3 @@ Las cuatro páginas comparten navegación, bienvenida, presentación del negocio
 | Pilar | Pilxr02 |
 | David | - |
 | Piero | - |
-
