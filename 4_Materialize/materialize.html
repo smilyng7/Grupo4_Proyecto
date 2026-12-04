@@ -9,6 +9,61 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
   <link rel="icon" type="image/jpeg" href="../1_css_propio/img/logo-artesania.jpg">
+  <style>
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-auto-rows: 1fr;
+      gap: 1.5rem;
+      margin: 0;
+    }
+
+    .product-grid > .col.s12.m6.l4 {
+      float: none;
+      width: 100%;
+      min-width: 0;
+      padding: 0;
+      margin: 0;
+    }
+
+    .product-card {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+    }
+
+    .product-card .card-image {
+      display: flex;
+      height: 220px;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .product-card .card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .product-card .card-content {
+      flex: 1;
+    }
+
+    @media (max-width: 992px) {
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 
 <body class="orange lighten-5 grey-text text-darken-4">
@@ -21,7 +76,7 @@
           <i class="material-icons">menu</i>
         </a>
         <a href="#inicio" class="left valign-wrapper amber-text text-lighten-2">
-          <img src="img/logo-emblema.jpg" alt="" width="32" height="32" class="circle">
+          <img src="../1_css_propio/img/logo-artesania.jpg" alt="" width="32" height="32" class="circle">
           <span>&nbsp;&nbsp;<strong>Bazar del Runa</strong></span>
         </a>
         <ul class="right hide-on-med-and-down">
@@ -55,7 +110,8 @@
   <!-- 2. ENCABEZADO DE BIENVENIDA: presenta la marca, el mensaje principal y accesos a productos y al modal. -->
   <header id="inicio" class="section teal darken-4 white-text center-align">
     <div class="container">
-      <img class="circle responsive-img z-depth-2" src="img/logo-emblema.jpg" alt="Logo de Bazar del Runa" width="220"
+      <img class="circle responsive-img z-depth-2" src="../1_css_propio/img/logo-artesania.jpg"
+        alt="Logo de Bazar del Runa" width="220"
         height="220">
       <h1 class="flow-text">Bienvenido al Bazar del Runa</h1>
       <p class="flow-text amber-text text-lighten-2">Artesanía peruana hecha a mano</p>
@@ -145,9 +201,9 @@
       <p class="center-align grey-text text-darken-2">Descubre el arte y la tradición de nuestras regiones.</p>
       <p class="center-align grey-text text-darken-1">Precios referenciales para esta demostración.</p>
       <!-- La rejilla muestra 1 tarjeta en móvil, 2 en pantallas medianas y 3 en pantallas grandes. -->
-      <div class="row">
+      <div class="row product-grid">
         <div class="col s12 m6 l4">
-          <article class="card hoverable z-depth-2 white">
+          <article class="card product-card hoverable z-depth-2 white">
             <div class="card-image amber lighten-3">
               <img class="responsive-img" src="../1_css_propio/img/chullo-alpaca.jpg"
                 alt="Chullo de alpaca tejido a mano con patrones andinos">
@@ -166,7 +222,7 @@
         </div>
 
         <div class="col s12 m6 l4">
-          <article class="card hoverable z-depth-2 white">
+          <article class="card product-card hoverable z-depth-2 white">
             <div class="card-image teal lighten-4">
               <img class="responsive-img" src="../1_css_propio/img/retablo.jpg" alt="Retablo ayacuchano abierto con escenas artesanales">
             </div>
@@ -184,7 +240,7 @@
         </div>
 
         <div class="col s12 m6 l4">
-          <article class="card hoverable z-depth-2 white">
+          <article class="card product-card hoverable z-depth-2 white">
             <div class="card-image brown lighten-4">
               <img class="responsive-img" src="../1_css_propio/img/ceramica.jpg"
                 alt="Figuras de cerámica artesanal representando danzantes">
@@ -203,7 +259,7 @@
         </div>
 
         <div class="col s12 m6 l4">
-          <article class="card hoverable z-depth-2 white">
+          <article class="card product-card hoverable z-depth-2 white">
             <div class="card-image amber lighten-3">
               <img class="responsive-img" src="../1_css_propio/img/bolso.jpg"
                 alt="Bolso artesanal tejido con franjas de colores">
@@ -222,7 +278,7 @@
         </div>
 
         <div class="col s12 m6 l4">
-          <article class="card hoverable z-depth-2 white">
+          <article class="card product-card hoverable z-depth-2 white">
             <div class="card-image brown lighten-4">
               <img class="responsive-img" src="../1_css_propio/img/jarra.jpg"
                 alt="Jarra y bandeja tejidas con motivos geométricos">
@@ -241,7 +297,7 @@
         </div>
 
         <div class="col s12 m6 l4">
-          <article class="card hoverable z-depth-2 white">
+          <article class="card product-card hoverable z-depth-2 white">
             <div class="card-image amber lighten-3">
               <img class="responsive-img" src="../1_css_propio/img/torito.jpg"
                 alt="Toritos de Pucará decorados con motivos florales coloridos">
@@ -260,7 +316,7 @@
         </div>
 
         <div class="col s12 m6 l4">
-          <article class="card hoverable z-depth-2 white">
+          <article class="card product-card hoverable z-depth-2 white">
             <div class="card-image teal lighten-4">
               <img class="responsive-img" src="../1_css_propio/img/lupaca.jpg"
                 alt="Ave decorativa tejida a mano con fibras de colores">
@@ -279,7 +335,7 @@
         </div>
 
         <div class="col s12 m6 l4">
-          <article class="card hoverable z-depth-2 white">
+          <article class="card product-card hoverable z-depth-2 white">
             <div class="card-image amber lighten-3">
               <img class="responsive-img" src="../1_css_propio/img/pilares.jpg"
                 alt="Piezas de cerámica decoradas con flores y mariposas">
@@ -298,7 +354,7 @@
         </div>
 
         <div class="col s12 m6 l4">
-          <article class="card hoverable z-depth-2 white">
+          <article class="card product-card hoverable z-depth-2 white">
             <div class="card-image brown lighten-4">
               <img class="responsive-img" src="../1_css_propio/img/vasijas.jpg"
                 alt="Conjunto de vasijas artesanales con patrones geométricos">
