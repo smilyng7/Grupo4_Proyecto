@@ -121,39 +121,50 @@
     <!-- CONTENIDO PRINCIPAL -->
     <main class="flex-grow">
 
-        <!-- SECCIÓN NOSOTROS (fondo arena #f1e4c8 igual que 1_css_propio) -->
-        <section id="nosotros" class="bg-[#f1e4c8] py-[50px]">
+        <!-- SECCIÓN NOSOTROS (rediseño moderno centrado + cuadrícula de 3 pilares manteniendo tipografía y colores exactos) -->
+        <section id="nosotros" class="bg-[#f1e4c8] py-[56px]">
             <div class="w-[90%] max-w-[1100px] mx-auto">
                 <!-- [3] Título adaptable con prefijos sm: y md: -->
-                <h2 class="mt-[20px] mb-[30px] text-center text-[#7a0f1a] text-[1.3rem] sm:text-[1.45rem] md:text-[1.6rem] font-bold tracking-[1px] after:content-[''] after:block after:w-[70px] after:h-[4px] after:mx-auto after:mt-[10px] after:bg-[#f2b134] after:rounded-[2px]">
+                <h2 class="mt-[10px] mb-[26px] text-center text-[#7a0f1a] text-[1.3rem] sm:text-[1.45rem] md:text-[1.6rem] font-bold tracking-[1px] after:content-[''] after:block after:w-[70px] after:h-[4px] after:mx-auto after:mt-[10px] after:bg-[#f2b134] after:rounded-[2px]">
                     Quiénes somos
                 </h2>
-                <div class="flex flex-col md:flex-row items-start">
-                    <div class="flex-1 pr-0 md:pr-[40px] mb-[20px] md:mb-0 text-[0.9rem] leading-[1.6] space-y-4">
-                        <p>
-                            En quechua, <strong>runa</strong> significa «persona». Ese es el corazón de nuestro bazar:
-                            detrás de cada chullo, cada retablo y cada vasija hay manos, familias y una historia.
-                        </p>
-                        <p>
-                            Trabajamos directamente con talleres de Cusco, Ayacucho y Piura para que el arte peruano
-                            llegue a más personas y el artesano reciba un pago justo por su trabajo.
-                        </p>
-                    </div>
-                    <ul class="flex-1 w-full list-none m-0 p-0 text-[0.95rem]">
-                        <li class="mb-[14px] py-[14px] px-[18px] bg-white border-l-[6px] border-[#1b9aaa] rounded-[8px]">
-                            <strong class="block text-[#a61c28]">Tradición</strong>
-                            Técnicas heredadas de generación en generación.
-                        </li>
-                        <li class="mb-[14px] py-[14px] px-[18px] bg-white border-l-[6px] border-[#1b9aaa] rounded-[8px]">
-                            <strong class="block text-[#a61c28]">Comunidad</strong>
-                            Compramos directo a los talleres, sin intermediarios.
-                        </li>
-                        <li class="py-[14px] px-[18px] bg-white border-l-[6px] border-[#1b9aaa] rounded-[8px]">
-                            <strong class="block text-[#a61c28]">Calidad</strong>
-                            Materiales nobles: alpaca, arcilla y madera.
-                        </li>
-                    </ul>
+
+                <!-- Bloque editorial centrado -->
+                <div class="max-w-[780px] mx-auto text-center text-[0.9rem] sm:text-[0.95rem] leading-[1.7] space-y-4 mb-[36px]">
+                    <p>
+                        En quechua, <strong>runa</strong> significa «persona». Ese es el corazón de nuestro bazar:
+                        detrás de cada chullo, cada retablo y cada vasija hay manos, familias y una historia.
+                    </p>
+                    <p>
+                        Trabajamos directamente con talleres de Cusco, Ayacucho y Piura para que el arte peruano
+                        llegue a más personas y el artesano reciba un pago justo por su trabajo.
+                    </p>
                 </div>
+
+                <!-- 3 pilares en cuadrícula horizontal de 3 columnas con acento superior -->
+                <ul class="grid grid-cols-1 md:grid-cols-3 gap-[20px] list-none m-0 p-0 text-[0.95rem]">
+                    <li class="py-[22px] px-[20px] bg-white border-t-[6px] border-[#1b9aaa] rounded-[8px] shadow-md text-center transition duration-300 hover:-translate-y-[4px]">
+                        <span class="inline-block mb-[6px] text-[0.75rem] font-bold tracking-[1.5px] text-[#1b9aaa]">01</span>
+                        <strong class="block mb-[8px] text-[#a61c28] text-[1.05rem]">Tradición</strong>
+                        <p class="m-0 leading-[1.55]">
+                            Técnicas heredadas de generación en generación.
+                        </p>
+                    </li>
+                    <li class="py-[22px] px-[20px] bg-white border-t-[6px] border-[#1b9aaa] rounded-[8px] shadow-md text-center transition duration-300 hover:-translate-y-[4px]">
+                        <span class="inline-block mb-[6px] text-[0.75rem] font-bold tracking-[1.5px] text-[#1b9aaa]">02</span>
+                        <strong class="block mb-[8px] text-[#a61c28] text-[1.05rem]">Comunidad</strong>
+                        <p class="m-0 leading-[1.55]">
+                            Compramos directo a los talleres, sin intermediarios.
+                        </p>
+                    </li>
+                    <li class="py-[22px] px-[20px] bg-white border-t-[6px] border-[#1b9aaa] rounded-[8px] shadow-md text-center transition duration-300 hover:-translate-y-[4px]">
+                        <span class="inline-block mb-[6px] text-[0.75rem] font-bold tracking-[1.5px] text-[#1b9aaa]">03</span>
+                        <strong class="block mb-[8px] text-[#a61c28] text-[1.05rem]">Calidad</strong>
+                        <p class="m-0 leading-[1.55]">
+                            Materiales nobles: alpaca, arcilla y madera.
+                        </p>
+                    </li>
+                </ul>
             </div>
         </section>
 
