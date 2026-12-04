@@ -24,12 +24,12 @@ Grupo4_Proyecto/
 
 ## Contenido de las versiones
 
-Las cuatro páginas comparten navegación, bienvenida, presentación del negocio, galería de tres productos, formulario de suscripción y pie de página. Cada una presenta estos elementos con una tecnología distinta:
+Las cuatro páginas comparten navegación, bienvenida, presentación del negocio, galería de productos, formulario de suscripción y pie de página. Cada una presenta estos elementos con una tecnología distinta:
 
 - **CSS propio:** hoja de estilos externa, tipografía local, fallbacks de color, prefijos de compatibilidad y galería adaptable con Flexbox y Grid.
 - **Bootstrap 5:** componentes de navegación, tarjetas, formulario y alerta, además del sistema de rejilla.
 - **Tailwind CSS:** estilos mediante clases de utilidad y breakpoints responsivos.
-- **Materialize:** rejilla, tarjetas y componentes interactivos, como el menú lateral y el modal.
+- **Materialize:** rejilla responsive, tarjetas para nueve productos y componentes interactivos, como el menú lateral, los modales y un carrito demostrativo. También incluye formularios demostrativos de ingreso, registro y suscripción.
 
 ## ¿Cómo revisar el proyecto?
 
@@ -59,4 +59,3 @@ Las cuatro páginas comparten navegación, bienvenida, presentación del negocio
 | Pilar | Pilxr02 |
 | David | - |
 | Piero | - |
-
