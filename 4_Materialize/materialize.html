@@ -20,25 +20,36 @@
         <a href="#" data-target="menu-movil" class="sidenav-trigger white-text" aria-label="Abrir menú">
           <i class="material-icons">menu</i>
         </a>
-        <a href="#inicio" class="left valign-wrapper amber-text text-lighten-2">
-          <img src="../1_css_propio/img/logo-artesania.jpg" alt="" width="32" height="32" class="circle">
-          <span>&nbsp;&nbsp;<strong>Bazar del Runa</strong></span>
+        <a href="#inicio" class="left valign-wrapper amber-text text-darken-2">
+          <img src="../1_css_propio/img/logo-artesania.jpg" alt="" width="40" height="40" class="circle z-depth-1">
+          <span>&nbsp;&nbsp;<strong>BAZAR DEL RUNA</strong></span>
         </a>
         <ul class="right hide-on-med-and-down">
-          <li><a class="amber-text text-lighten-2" href="#inicio">Inicio</a></li>
-          <li><a class="white-text" href="#nosotros">Nosotros</a></li>
-          <li><a class="white-text" href="#productos">Productos</a></li>
-          <li><a class="white-text" href="#contacto">Contacto</a></li>
-          <li><a class="white-text modal-trigger" href="#modal-carrito"><i
+          <li><a class="amber-text text-darken-2" href="#inicio">Inicio</a></li>
+          <li><a class="amber-text text-lighten-5" href="#nosotros">Nosotros</a></li>
+          <li><a class="amber-text text-lighten-5" href="#productos">Productos</a></li>
+          <li><a class="amber-text text-lighten-5" href="#contacto">Contacto</a></li>
+          <li><a class="amber-text text-lighten-5 modal-trigger" href="#modal-carrito"><i
                 class="material-icons left">shopping_cart</i>Carrito<span id="carrito-contador"
                 class="new badge amber darken-2 white-text" data-badge-caption="">0</span></a></li>
-          <li><a class="white-text modal-trigger" href="#modal-cuenta">Ingresar</a></li>
+          <li><a class="amber-text text-lighten-5 modal-trigger" href="#modal-cuenta">Ingresar</a></li>
         </ul>
       </div>
-      <!-- Divisor blanco incluido en la barra para que permanezca fijo con ella. -->
-      <div class="divider white" aria-hidden="true"></div>
     </nav>
   </div>
+
+  <svg display="block" aria-hidden="true" focusable="false" width="100%" height="8"
+    xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="franja-andina" width="120" height="8" patternUnits="userSpaceOnUse">
+        <rect width="30" height="8" fill="#A61C28"></rect>
+        <rect x="30" width="30" height="8" fill="#F2B134"></rect>
+        <rect x="60" width="30" height="8" fill="#1B9AAA"></rect>
+        <rect x="90" width="30" height="8" fill="#D6336C"></rect>
+      </pattern>
+    </defs>
+    <rect width="100%" height="8" fill="url(#franja-andina)"></rect>
+  </svg>
 
   <!-- Menú lateral que se muestra al activar el botón de navegación en pantallas pequeñas. -->
   <ul class="sidenav amber lighten-5" id="menu-movil">
@@ -54,17 +65,34 @@
 
   <!-- 2. ENCABEZADO DE BIENVENIDA: presenta la marca, el mensaje principal y accesos a productos y al modal. -->
   <header id="inicio" class="section red darken-4 white-text center-align">
-    <div class="container">
-      <img class="circle responsive-img z-depth-2" src="../1_css_propio/img/logo-artesania.jpg"
-        alt="Logo de Bazar del Runa" width="220"
-        height="220">
-      <h1 class="flow-text">Bienvenido al Bazar del Runa</h1>
-      <p class="flow-text amber-text text-lighten-2">Artesanía peruana hecha a mano</p>
-      <p>Piezas únicas elaboradas por artesanos de Cusco, Ayacucho y Piura. Llevamos la tradición del Perú hasta tu
-        hogar.</p>
-      <a href="#productos" class="waves-effect waves-light btn amber darken-2 brown-text text-darken-4 hoverable">Ver productos</a>
-      <a href="#modal-nosotros"
-        class="waves-effect waves-light btn-flat amber-text text-lighten-2 modal-trigger">Conócenos</a>
+    <div class="section">
+      <div class="container section">
+        <div class="section center-align">
+          <svg display="block" class="circle z-depth-2" width="200" height="200" viewBox="0 0 200 200" role="img"
+            aria-labelledby="logo-principal-titulo" xmlns="http://www.w3.org/2000/svg">
+            <title id="logo-principal-titulo">Logo del Bazar del Runa</title>
+            <defs>
+              <clipPath id="logo-principal-recorte">
+                <circle cx="100" cy="100" r="98"></circle>
+              </clipPath>
+            </defs>
+            <image href="../1_css_propio/img/logo-artesania.jpg" x="-40" y="-40" width="280" height="280"
+              preserveAspectRatio="xMidYMid slice" clip-path="url(#logo-principal-recorte)"></image>
+            <circle cx="100" cy="100" r="98" fill="none" stroke="#F2B134" stroke-width="3"></circle>
+          </svg>
+        </div>
+        <h1 class="flow-text">Bienvenido al Bazar del Runa</h1>
+        <p class="amber-text text-darken-2"><strong>Artesanía peruana hecha a mano</strong></p>
+        <div class="row">
+          <div class="col s12 m8 offset-m2">
+            <p class="amber-text text-lighten-5">Piezas únicas elaboradas por artesanos de Cusco, Ayacucho y Piura.
+              Llevamos la tradición del Perú hasta tu hogar.</p>
+          </div>
+        </div>
+        <a href="#productos" class="waves-effect waves-light btn amber darken-2 brown-text text-darken-4 hoverable">Ver productos</a>
+        <a href="#modal-nosotros"
+          class="waves-effect waves-light btn-flat amber-text text-lighten-2 modal-trigger">Conócenos</a>
+      </div>
     </div>
   </header>
 
@@ -73,17 +101,17 @@
     <div class="container">
       <div class="row">
         <div class="col s12 m4 center-align">
-          <i class="material-icons amber-text text-lighten-2" aria-hidden="true">pan_tool</i>
-          <p><strong>100% hecho a mano</strong><br><span class="grey-text text-lighten-2">Cada pieza es única</span></p>
+          <p><strong class="amber-text text-darken-2">100% HECHO A MANO</strong><br>
+            <span class="amber-text text-lighten-5">CADA PIEZA ES ÚNICA</span></p>
         </div>
         <div class="col s12 m4 center-align">
-          <i class="material-icons amber-text text-lighten-2" aria-hidden="true">favorite_border</i>
-          <p><strong>Comercio justo</strong><br><span class="grey-text text-lighten-2">Directo de los artesanos</span>
+          <p><strong class="amber-text text-darken-2">COMERCIO JUSTO</strong><br>
+            <span class="amber-text text-lighten-5">PAGAMOS PRECIOS JUSTOS AL ARTESANO</span>
           </p>
         </div>
         <div class="col s12 m4 center-align">
-          <i class="material-icons amber-text text-lighten-2" aria-hidden="true">local_shipping</i>
-          <p><strong>Envíos a todo el Perú</strong><br><span class="grey-text text-lighten-2">Lima y provincias</span>
+          <p><strong class="amber-text text-darken-2">ENVÍOS A TODO EL PERÚ</strong><br>
+            <span class="amber-text text-lighten-5">LIMA Y PROVINCIAS</span>
           </p>
         </div>
       </div>
@@ -147,7 +175,7 @@
       <p class="center-align grey-text text-darken-1">Precios referenciales para esta demostración.</p>
       <!-- La rejilla muestra 1 tarjeta en móvil, 2 en pantallas medianas y 3 en pantallas grandes. -->
       <div class="row">
-        <div class="col s12 m6 l4">
+        <div class="col s12 m4">
           <article class="card large hoverable z-depth-2 white">
             <div class="card-image amber lighten-3">
               <img class="responsive-img" src="../1_css_propio/img/chullo-alpaca.jpg"
@@ -167,7 +195,7 @@
           </article>
         </div>
 
-        <div class="col s12 m6 l4">
+        <div class="col s12 m4">
           <article class="card large hoverable z-depth-2 white">
             <div class="card-image teal lighten-4">
               <img class="responsive-img" src="../1_css_propio/img/retablo.jpg" alt="Retablo ayacuchano abierto con escenas artesanales">
@@ -185,7 +213,7 @@
           </article>
         </div>
 
-        <div class="col s12 m6 l4">
+        <div class="col s12 m4">
           <article class="card large hoverable z-depth-2 white">
             <div class="card-image pink lighten-4">
               <img class="responsive-img" src="../1_css_propio/img/ceramica.jpg"
@@ -204,7 +232,7 @@
           </article>
         </div>
 
-        <div class="col s12 m6 l4">
+        <div class="col s12 m4">
           <article class="card large hoverable z-depth-2 white">
             <div class="card-image amber lighten-3">
               <img class="responsive-img" src="../1_css_propio/img/bolso.jpg"
@@ -223,7 +251,7 @@
           </article>
         </div>
 
-        <div class="col s12 m6 l4">
+        <div class="col s12 m4">
           <article class="card large hoverable z-depth-2 white">
             <div class="card-image teal lighten-4">
               <img class="responsive-img" src="../1_css_propio/img/jarra.jpg"
@@ -242,7 +270,7 @@
           </article>
         </div>
 
-        <div class="col s12 m6 l4">
+        <div class="col s12 m4">
           <article class="card large hoverable z-depth-2 white">
             <div class="card-image amber lighten-3">
               <img class="responsive-img" src="../1_css_propio/img/torito.jpg"
@@ -261,7 +289,7 @@
           </article>
         </div>
 
-        <div class="col s12 m6 l4">
+        <div class="col s12 m4">
           <article class="card large hoverable z-depth-2 white">
             <div class="card-image teal lighten-4">
               <img class="responsive-img" src="../1_css_propio/img/lupaca.jpg"
@@ -280,7 +308,7 @@
           </article>
         </div>
 
-        <div class="col s12 m6 l4">
+        <div class="col s12 m4">
           <article class="card large hoverable z-depth-2 white">
             <div class="card-image amber lighten-3">
               <img class="responsive-img" src="../1_css_propio/img/pilares.jpg"
@@ -299,7 +327,7 @@
           </article>
         </div>
 
-        <div class="col s12 m6 l4">
+        <div class="col s12 m4">
           <article class="card large hoverable z-depth-2 white">
             <div class="card-image amber lighten-3">
               <img class="responsive-img" src="../1_css_propio/img/vasijas.jpg"
