@@ -1,12 +1,11 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
-  <!-- Necesario para que el diseño responsivo funcione en celulares -->
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bazar del Runa | Artesanía Peruana (Bootstrap 5)</title>
-  <link rel="icon" type="image/jpeg" href="../1_css_propio/img/logo-artesania.jpg">
-  <!-- Bootstrap 5 por CDN (solo CSS de Bootstrap, sin CSS propio) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bazar del Runa - Artesanía Peruana</title>
+  <!-- Bootstrap 5.3.3 CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
   <style>
     :root {
@@ -58,20 +57,22 @@
     }
   </style>
 </head>
-<body class="text-dark">
 
-  <!-- 1. NAVBAR: menú colapsable en celulares (navbar-expand-lg + navbar-toggler + collapse) -->
-    <!-- 1. NAVBAR: men� colapsable en celulares (navbar-expand-lg + navbar-toggler + collapse) -->
-  <nav class="navbar navbar-expand-lg navbar-dark sticky-top shadow pb-2" style="background-color:#2a1b14;">
+<body>
+
+  <!-- 1. NAVBAR (Con recorte circular del logo y franja andina inferior en 1 sola línea) -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top shadow pb-3" style="background-color:#2a1b14;">
     <div class="container">
       <a class="navbar-brand d-flex align-items-center fw-bold text-warning" href="#inicio">
-        <img src="../1_css_propio/img/logo-artesania.jpg" alt="Logo Bazar del Runa" width="44" height="44"
-             class="rounded-circle border border-warning border-2 me-2 object-fit-cover">
+        <div class="d-inline-block rounded-circle border border-warning border-2 me-2 overflow-hidden flex-shrink-0"
+          style="width: 44px; height: 44px;">
+          <img src="../1_css_propio/img/logo-artesania.jpg" alt="Logo Bazar del Runa"
+            class="w-100 h-100 object-fit-cover" style="transform: scale(1.35);">
+        </div>
         Bazar del Runa
       </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-              data-bs-target="#menuPrincipal" aria-controls="menuPrincipal"
-              aria-expanded="false" aria-label="Abrir menú">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+        aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="menuPrincipal">
@@ -83,187 +84,227 @@
         </ul>
       </div>
     </div>
-    <!-- Franja bandera del Cusco (ligeramente m�s oscura) -->
-    <div class="d-flex w-100 position-absolute bottom-0 start-0" aria-hidden="true">
-      <div class="flex-fill py-1" style="background-color:#a61c28;"></div>
-      <div class="flex-fill py-1" style="background-color:#f2b134;"></div>
-      <div class="flex-fill py-1" style="background-color:#1b9aaa;"></div>
-      <div class="flex-fill py-1" style="background-color:#d6336c;"></div>
-      <div class="flex-fill py-1" style="background-color:#faf3e3;"></div>
-      <div class="flex-fill py-1" style="background-color:#2a1b14;"></div>
-      <div class="flex-fill py-1" style="background-color:#7a0f1a;"></div>
+    <!-- Franja andina inferior -->
+    <div class="w-100 position-absolute bottom-0 start-0" aria-hidden="true"
+      style="height: 8px; background: repeating-linear-gradient(90deg, #a61c28 0 30px, #f2b134 30px 60px, #1b9aaa 60px 90px, #d6336c 90px 120px);">
     </div>
   </nav>
 
-  <!-- 2. ENCABEZADO: franja de ancho completo, por eso usa container-fluid -->
-  <header class="container-fluid text-white text-center py-5" id="inicio" style="background-color:#7a0f1a; background-image: linear-gradient(135deg, rgba(122,15,26,.38), rgba(166,28,40,.38) 60%, rgba(140,29,74,.38)), url('../4_Materialize/banner.png'); background-size: cover; background-position: center; background-repeat: no-repeat;">
+
+  <!-- 2. HEADER / PORTADA -->
+  <header id="inicio" class="container-fluid d-flex align-items-center text-light py-5"
+    style="min-height: 500px; background: linear-gradient(to right, rgba(20,12,8,.95), rgba(42,27,20,.80), rgba(42,27,20,.35)), url('../1_css_propio/img/banner.png') center / cover no-repeat;">
+
     <div class="container py-4">
-      <img src="../1_css_propio/img/logo-artesania.jpg" alt="Logo del Bazar del Runa: artesanías peruanas"
-           width="180" height="180" class="rounded-circle border border-4 shadow mb-4 object-fit-cover">
-      <h1 class="display-5 fw-bold text-warning mb-2">Bienvenido al Bazar del Runa</h1>
-      <p class="lead fw-semibold text-warning mb-3">Artesanía peruana hecha a mano</p>
-      <p class="mx-auto mb-4 col-lg-8">Piezas únicas elaboradas por artesanos de Cusco, Ayacucho y Piura.
-        Llevamos la tradición del Perú hasta tu hogar.</p>
-      <div class="d-flex flex-column flex-sm-row justify-content-center gap-3">
-        <a href="#productos" class="btn btn-warning btn-lg fw-semibold px-4">Ver productos</a>
-        <a href="#nosotros" class="btn btn-outline-light btn-lg fw-semibold px-4">Conócenos</a>
+      <div class="row">
+        <div class="col-12 col-md-9 col-lg-7 text-start">
+
+          <!-- Título principal -->
+          <h1 class="fw-bold mb-2"
+            style="font-size: clamp(1.6rem, 4vw, 2.6rem); line-height: 1.15; letter-spacing: 1px;">
+            Bienvenido al Bazar del Runa
+          </h1>
+
+          <!-- Subtítulo -->
+          <p class="fw-bold mb-3" style="color: #f2b134; font-size: 1.08rem;">
+            Artesanía peruana hecha a mano
+          </p>
+
+          <!-- Descripción -->
+          <p class="mb-4 lh-lg" style="font-size: 1rem;">
+            Piezas únicas elaboradas por artesanos de Cusco, Ayacucho y Piura.
+            Llevamos la tradición del Perú hasta tu hogar con comercio justo.
+          </p>
+
+          <!-- Botones -->
+          <div class="d-flex flex-wrap align-items-center gap-3">
+
+            <a href="#productos" class="btn fw-bold px-4 py-2" style="background-color: #f2b134; color: #2a1b14;">
+              Ver productos
+            </a>
+
+            <a href="#nosotros" class="btn btn-outline-light fw-bold px-4 py-2">
+              Conócenos
+            </a>
+
+          </div>
+
+        </div>
       </div>
     </div>
   </header>
 
-  <!-- Beneficios: franja de ancho completo -->
-  <section class="container-fluid text-white py-4" style="background-color:#7a0f1a;">
-    <div class="container">
-      <div class="row text-center g-3">
-        <div class="col-12 col-md-4">
-          <p class="fw-bold text-warning mb-1">100% hecho a mano</p>
-          <p class="mb-0 small">Cada pieza es única</p>
-        </div>
-        <div class="col-12 col-md-4">
-          <p class="fw-bold text-warning mb-1">Comercio justo</p>
-          <p class="mb-0 small">Pagamos precios justos al artesano</p>
-        </div>
-        <div class="col-12 col-md-4">
-          <p class="fw-bold text-warning mb-1">Envíos a todo el Perú</p>
-          <p class="mb-0 small">Lima y provincias</p>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- CONTENIDO: va dentro de container (ancho limitado y centrado) -->
-  <main class="container">
+  <!-- 3. MAIN (Sin clase container para que los fondos cubran el 100% del ancho) -->
+  <main>
 
-    <!-- Componente alert (se puede cerrar con la X) -->
-    <div class="alert alert-warning alert-dismissible fade show mt-4 shadow-sm" role="alert">
-      <strong>Envíos a todo el Perú.</strong> Compramos directo a los talleres y pagamos precios justos al artesano.
-      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
-    </div>
+    <!-- SECCIÓN QUIÉNES SOMOS (Fondo arena #f1e4c8, títulos guinda text-danger-emphasis y borde turquesa) -->
+    <section id="nosotros" class="py-5" style="background-color: #f1e4c8; color: #3a2a20;">
+      <div class="container">
 
-    <!-- NOSOTROS -->
-    <section id="nosotros" class="mt-5 py-4">
-      <h2 class="text-center fw-bold text-danger mb-4">Quiénes somos</h2>
-      <div class="row g-4 align-items-center">
-        <div class="col-12 col-lg-6">
-          <p class="mb-3">En quechua, <strong>runa</strong> significa «persona». Ese es el corazón de nuestro bazar:
-            detrás de cada chullo, cada retablo y cada vasija hay manos, familias y una historia.</p>
-          <p class="mb-0">Trabajamos directamente con talleres de Cusco, Ayacucho y Piura para que el arte peruano
-            llegue a más personas y el artesano reciba un pago justo por su trabajo.</p>
+        <!-- Alerta superior -->
+        <div class="alert alert-warning alert-dismissible fade show mb-4 shadow-sm" role="alert">
+          <strong>Envíos a todo el Perú.</strong> Compramos directo a los talleres y pagamos precios justos al artesano.
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
-        <div class="col-12 col-lg-6">
-          <div class="card border-0 border-start shadow-sm mb-3" style="background-color:#f1e4c8;">
-            <div class="card-body p-3">
-              <h3 class="h6 fw-bold text-danger mb-1">Tradición</h3>
-              <p class="mb-0 small">Técnicas heredadas de generación en generación.</p>
-            </div>
+
+        <!-- Título con línea dorada inferior -->
+        <div class="text-center mb-4">
+          <h2 class="fw-bold text-danger-emphasis mb-2">Quiénes somos</h2>
+          <div class="mx-auto rounded-1" style="width: 70px; height: 4px; background-color: #f2b134;"></div>
+        </div>
+
+        <div class="row g-4 align-items-start">
+          <div class="col-12 col-lg-6">
+            <p class="mb-3">En quechua, <strong>runa</strong> significa «persona». Ese es el corazón de nuestro bazar:
+              detrás de cada chullo, cada retablo y cada vasija hay manos, familias y una historia.</p>
+            <p class="mb-0">Trabajamos directamente con talleres de Cusco, Ayacucho y Piura para que el arte peruano
+              llegue a más personas y el artesano reciba un pago justo por su trabajo.</p>
           </div>
-          <div class="card border-0 border-start shadow-sm mb-3" style="background-color:#f1e4c8;">
-            <div class="card-body p-3">
-              <h3 class="h6 fw-bold text-danger mb-1">Comunidad</h3>
-              <p class="mb-0 small">Compramos directo a los talleres, sin intermediarios.</p>
-            </div>
-          </div>
-          <div class="card border-0 border-start shadow-sm" style="background-color:#f1e4c8;">
-            <div class="card-body p-3">
-              <h3 class="h6 fw-bold text-danger mb-1">Calidad</h3>
-              <p class="mb-0 small">Materiales nobles: alpaca, arcilla y madera.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- 3. GALERÍA: rejilla de 12 columnas.
-         col-12 = 1 tarjeta por fila en celulares; col-md-4 = 3 tarjetas por fila desde pantallas medianas (768 px) -->
-    <section id="productos" class="mt-5 py-4">
-      <h2 class="text-center fw-bold text-danger mb-2">Nuestros productos</h2>
-      <p class="text-center text-secondary mb-4">Selección artesanal de distintas regiones del Perú</p>
-      <div class="row g-4">
-
-        <div class="col-12 col-md-4">
-          <div class="card h-100 shadow-sm border-0" style="background-color:#f1e4c8;">
-            <div class="ratio ratio-4x3">
-              <img src="../1_css_propio/img/chullo-alpaca.jpg" class="card-img-top object-fit-cover" alt="Chullo de alpaca tejido a mano">
-            </div>
-            <div class="card-body p-3 d-flex flex-column">
-              <h3 class="card-title h5 fw-bold">Chullo de alpaca</h3>
-              <p class="fw-bold text-danger mb-2">S/ 45.00</p>
-              <p class="card-text text-secondary">Tejido a mano en Cusco con lana de alpaca, cálido y suave.</p>
-              <a href="#contacto" class="btn btn-warning fw-semibold mt-auto">Comprar</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-12 col-md-4">
-          <div class="card h-100 shadow-sm border-0" style="background-color:#f1e4c8;">
-            <div class="ratio ratio-4x3">
-              <img src="../1_css_propio/img/retablo.jpg" class="card-img-top object-fit-cover" alt="Retablo ayacuchano">
-            </div>
-            <div class="card-body p-3 d-flex flex-column">
-              <h3 class="card-title h5 fw-bold">Retablo ayacuchano</h3>
-              <p class="fw-bold text-danger mb-2">S/ 120.00</p>
-              <p class="card-text text-secondary">Escenas tradicionales talladas y pintadas por artesanos de Ayacucho.</p>
-              <a href="#contacto" class="btn btn-warning fw-semibold mt-auto">Comprar</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-12 col-md-4">
-          <div class="card h-100 shadow-sm border-0" style="background-color:#f1e4c8;">
-            <div class="ratio ratio-4x3">
-              <img src="../1_css_propio/img/ceramica.jpg" class="card-img-top object-fit-cover" alt="Cerámica de Chulucanas">
-            </div>
-            <div class="card-body p-3 d-flex flex-column">
-              <h3 class="card-title h5 fw-bold">Cerámica de Chulucanas</h3>
-              <p class="fw-bold text-danger mb-2">S/ 80.00</p>
-              <p class="card-text text-secondary">Vasija decorativa con el característico acabado negro pulido de Piura.</p>
-              <a href="#contacto" class="btn btn-warning fw-semibold mt-auto">Comprar</a>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- 4. FORMULARIO DE SUSCRIPCIÓN: input-group + form-control -->
-    <section id="contacto" class="my-5 py-5 px-4 text-white rounded-3 shadow" style="background-color:#7a0f1a;">
-      <div class="row justify-content-center">
-        <div class="col-12 col-lg-8 text-center">
-          <h2 class="fw-bold text-warning mb-3">Suscríbete y recibe novedades</h2>
-          <p class="mb-4">Déjanos tu correo para enterarte de nuevas piezas y ofertas del bazar.</p>
-          <form action="#" method="post" class="row g-2 justify-content-center">
-            <div class="col-12 col-sm-8">
-              <label for="correo" class="visually-hidden">Correo electrónico</label>
-              <div class="input-group">
-                <span class="input-group-text bg-warning border-warning text-dark fw-semibold">@</span>
-                <input type="email" id="correo" class="form-control form-control-lg" placeholder="tucorreo@ejemplo.com" required>
+          <div class="col-12 col-lg-6">
+            <div class="card border-0 rounded-3 shadow-sm mb-3 bg-white"
+              style="border-left: 6px solid #1b9aaa !important;">
+              <div class="card-body py-3 px-4">
+                <h3 class="h6 fw-bold text-danger-emphasis mb-1">Tradición</h3>
+                <p class="mb-0 small">Técnicas heredadas de generación en generación.</p>
               </div>
             </div>
-            <div class="col-12 col-sm-auto d-grid">
-              <button class="btn btn-warning btn-lg fw-semibold px-4" type="submit">Suscribirme</button>
+
+            <div class="card border-0 rounded-3 shadow-sm mb-3 bg-white"
+              style="border-left: 6px solid #1b9aaa !important;">
+              <div class="card-body py-3 px-4">
+                <h3 class="h6 fw-bold text-danger-emphasis mb-1">Comunidad</h3>
+                <p class="mb-0 small">Compramos directo a los talleres, sin intermediarios.</p>
+              </div>
             </div>
-          </form>
+
+            <div class="card border-0 rounded-3 shadow-sm bg-white" style="border-left: 6px solid #1b9aaa !important;">
+              <div class="card-body py-3 px-4">
+                <h3 class="h6 fw-bold text-danger-emphasis mb-1">Calidad</h3>
+                <p class="mb-0 small">Materiales nobles: alpaca, arcilla y madera.</p>
+              </div>
+            </div>
+          </div>
         </div>
+
+      </div>
+    </section>
+
+    <!-- SECCIÓN NUESTROS PRODUCTOS (Fondo crema claro #faf3e3 a ancho completo) -->
+    <section id="productos" class="py-5" style="background-color: #faf3e3; color: #3a2a20;">
+      <div class="container">
+
+        <h2 class="text-center fw-bold text-danger mb-2">Nuestros productos</h2>
+        <p class="text-center text-secondary mb-4">Selección artesanal de distintas regiones del Perú</p>
+        <div class="row g-4">
+
+          <div class="col-12 col-md-4">
+            <div class="card h-100 shadow-sm border-0 bg-white">
+              <div class="ratio ratio-4x3">
+                <img src="../1_css_propio/img/chullo-alpaca.jpg" class="card-img-top object-fit-cover"
+                  alt="Chullo de alpaca tejido a mano">
+              </div>
+              <div class="card-body p-3 d-flex flex-column">
+                <h3 class="card-title h5 fw-bold">Chullo de alpaca</h3>
+                <p class="fw-bold text-danger mb-2">S/ 45.00</p>
+                <p class="card-text text-secondary">Tejido a mano en Cusco con lana de alpaca, cálido y suave.</p>
+                <a href="#contacto" class="btn btn-danger fw-semibold mt-auto">Comprar</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-4">
+            <div class="card h-100 shadow-sm border-0 bg-white">
+              <div class="ratio ratio-4x3">
+                <img src="../1_css_propio/img/retablo.jpg" class="card-img-top object-fit-cover"
+                  alt="Retablo ayacuchano">
+              </div>
+              <div class="card-body p-3 d-flex flex-column">
+                <h3 class="card-title h5 fw-bold">Retablo ayacuchano</h3>
+                <p class="fw-bold text-danger mb-2">S/ 120.00</p>
+                <p class="card-text text-secondary">Escenas tradicionales talladas y pintadas por artesanos de Ayacucho.
+                </p>
+                <a href="#contacto" class="btn btn-danger fw-semibold mt-auto">Comprar</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-4">
+            <div class="card h-100 shadow-sm border-0 bg-white">
+              <div class="ratio ratio-4x3">
+                <img src="../1_css_propio/img/ceramica.jpg" class="card-img-top object-fit-cover"
+                  alt="Cerámica de Chulucanas">
+              </div>
+              <div class="card-body p-3 d-flex flex-column">
+                <h3 class="card-title h5 fw-bold">Cerámica de Chulucanas</h3>
+                <p class="fw-bold text-danger mb-2">S/ 80.00</p>
+                <p class="card-text text-secondary">Vasija decorativa con el característico acabado negro pulido de
+                  Piura.</p>
+                <a href="#contacto" class="btn btn-danger fw-semibold mt-auto">Comprar</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN CONTACTO / SUSCRIPCIÓN (Fondo guinda #7a0f1a y formulario limpio sin @) -->
+    <section id="contacto" class="py-5 text-center" style="background-color: #7a0f1a; color: #faf3e3;">
+      <div class="container py-2">
+
+        <div class="mb-4">
+          <h2 class="fw-bold mb-2" style="color: #f2b134;">Suscríbete y recibe novedades</h2>
+          <div class="mx-auto rounded-1 mb-3" style="width: 70px; height: 4px; background-color: #f2b134;"></div>
+          <p class="mb-0">Déjanos tu correo para enterarte de nuevas piezas y ofertas del bazar.</p>
+        </div>
+
+        <form action="#" method="post" class="row g-2 justify-content-center mt-3">
+          <div class="col-12 col-sm-8 col-md-6 col-lg-5">
+            <label for="correo-suscripcion" class="visually-hidden">Correo electrónico</label>
+            <input type="email" id="correo-suscripcion" class="form-control form-control-lg border-warning"
+              placeholder="tucorreo@ejemplo.com" required>
+          </div>
+          <div class="col-12 col-sm-auto">
+            <button type="submit" class="btn btn-warning btn-lg fw-bold px-4 w-100">
+              Suscribirme
+            </button>
+          </div>
+        </form>
+
       </div>
     </section>
 
   </main>
 
-  <!-- 5. PIE DE PÁGINA: también de ancho completo (container-fluid) -->
-  <footer class="container-fluid text-light text-center py-4" style="background-color:#2a1b14;">
-      <div class="container">
-      <img src="../1_css_propio/img/logo-artesania.jpg" alt="Logo del Bazar del Runa" width="72" height="72"
-           class="rounded-circle border border-2 mb-3 object-fit-cover">
-      <p class="fw-bold text-warning mb-1 fs-5">Bazar del Runa</p>
-      <p class="mb-1">Tienda de artesanía peruana</p>
-      <p class="mb-1">Av. Arequipa 1234, Lima, Perú</p>
-      <p class="mb-1">Teléfono: (01) 555-1234 | contacto@bazardelruna.pe</p>
-      <p class="mb-3">Lunes a sábado, de 9:00 a 18:00</p>
-      <p class="mb-0 small text-secondary">© 2026 Bazar del Runa. Hecho con orgullo peruano.</p>
+  <!-- 4. FOOTER (Con franja andina superior y logo recortado de 72px) -->
+  <footer class="text-center text-light position-relative pt-4 pb-4" style="background-color: #2a1b14;">
+
+    <!-- Franja andina superior -->
+    <div class="w-100 position-absolute top-0 start-0" aria-hidden="true"
+      style="height: 8px; background: repeating-linear-gradient(90deg, #a61c28 0 30px, #f2b134 30px 60px, #1b9aaa 60px 90px, #d6336c 90px 120px);">
     </div>
+
+    <div class="container pt-2">
+      <div class="d-inline-block rounded-circle border border-warning border-2 mb-3 overflow-hidden"
+        style="width: 72px; height: 72px;">
+        <img src="../1_css_propio/img/logo-artesania.jpg" alt="Logo del Bazar del Runa"
+          class="w-100 h-100 object-fit-cover" style="transform: scale(1.35);">
+      </div>
+
+      <p class="fw-bold text-warning fs-5 mb-1">Bazar del Runa</p>
+      <p class="small mb-1">Tienda de artesanía peruana</p>
+      <p class="small mb-1">Av. Arequipa 1234, Lima, Perú</p>
+      <p class="small mb-1">Teléfono: (01) 555-1234 | contacto@bazardelruna.pe</p>
+      <p class="small mb-3">Lunes a sábado, de 9:00 a 18:00</p>
+      <p class="small text-secondary mb-0">© 2026 Bazar del Runa. Hecho con orgullo peruano.</p>
+    </div>
+
   </footer>
 
-  <!-- JavaScript de Bootstrap: necesario para el menú colapsable y para cerrar el alert -->
+  <!-- JavaScript de Bootstrap: necesario para el menÃº colapsable y para cerrar el alert -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
 </body>
+
 </html>
