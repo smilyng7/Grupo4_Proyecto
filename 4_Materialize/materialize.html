@@ -13,24 +13,28 @@
 
 <body class="orange lighten-5 grey-text text-darken-4">
 
-  <!-- 1. NAVBAR: en móviles se abre el menú lateral; en pantallas grandes se muestran los enlaces de navegación. -->
-  <nav class="teal darken-4 z-depth-2">
-    <div class="nav-wrapper container">
-      <a href="#" data-target="menu-movil" class="sidenav-trigger white-text" aria-label="Abrir menú">
-        <i class="material-icons">menu</i>
-      </a>
-      <a href="#inicio" class="left valign-wrapper amber-text text-lighten-2">
-        <img src="img/logo-emblema.jpg" alt="" width="32" height="32" class="circle">
-        <span>&nbsp;&nbsp;<strong>Bazar del Runa</strong></span>
-      </a>
-      <ul class="right hide-on-med-and-down">
-        <li><a class="amber-text text-lighten-2" href="#inicio">Inicio</a></li>
-        <li><a class="white-text" href="#nosotros">Nosotros</a></li>
-        <li><a class="white-text" href="#productos">Productos</a></li>
-        <li><a class="white-text" href="#contacto">Contacto</a></li>
-      </ul>
-    </div>
-  </nav>
+  <!-- 1. MENÚ FIJO: permanece visible al desplazarse; en móviles se abre el menú lateral. -->
+  <div class="navbar-fixed">
+    <nav class="green darken-4 z-depth-2">
+      <div class="nav-wrapper container">
+        <a href="#" data-target="menu-movil" class="sidenav-trigger white-text" aria-label="Abrir menú">
+          <i class="material-icons">menu</i>
+        </a>
+        <a href="#inicio" class="left valign-wrapper amber-text text-lighten-2">
+          <img src="img/logo-emblema.jpg" alt="" width="32" height="32" class="circle">
+          <span>&nbsp;&nbsp;<strong>Bazar del Runa</strong></span>
+        </a>
+        <ul class="right hide-on-med-and-down">
+          <li><a class="amber-text text-lighten-2" href="#inicio">Inicio</a></li>
+          <li><a class="white-text" href="#nosotros">Nosotros</a></li>
+          <li><a class="white-text" href="#productos">Productos</a></li>
+          <li><a class="white-text" href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+      <!-- Divisor blanco incluido en la barra para que permanezca fijo con ella. -->
+      <div class="divider white" aria-hidden="true"></div>
+    </nav>
+  </div>
 
   <!-- Menú lateral que se muestra al activar el botón de navegación en pantallas pequeñas. -->
   <ul class="sidenav orange lighten-5" id="menu-movil">
@@ -135,7 +139,7 @@
       <div class="row">
         <div class="col s12 m4">
           <!-- card-content contiene la información; card-action separa y agrupa la acción de compra. -->
-          <article class="card large hoverable z-depth-2 white">
+          <article class="card hoverable z-depth-2 white">
             <div class="card-image amber lighten-3">
               <img class="responsive-img" src="img/chullo-card.jpg" alt="Chullo de alpaca tejido a mano">
             </div>
@@ -152,7 +156,7 @@
         </div>
 
         <div class="col s12 m4">
-          <article class="card large hoverable z-depth-2 white">
+          <article class="card hoverable z-depth-2 white">
             <div class="card-image teal lighten-4">
               <img class="responsive-img" src="img/retablo-card.jpg" alt="Retablo ayacuchano">
             </div>
@@ -169,7 +173,7 @@
         </div>
 
         <div class="col s12 m4">
-          <article class="card large hoverable z-depth-2 white">
+          <article class="card hoverable z-depth-2 white">
             <div class="card-image brown lighten-4">
               <img class="responsive-img" src="img/ceramica-card.jpg" alt="Cerámica de Chulucanas">
             </div>
@@ -210,6 +214,9 @@
       </form>
     </section>
   </main>
+
+  <!-- Espacio visual entre el formulario y el pie de página. -->
+  <div class="section" aria-hidden="true"></div>
 
   <!-- 6. PIE DE PÁGINA: muestra los datos de contacto y la información del bazar. -->
   <footer class="page-footer teal darken-4">
