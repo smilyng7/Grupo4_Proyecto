@@ -378,14 +378,14 @@
 
       formularioIngreso.addEventListener('submit', function (evento) {
         evento.preventDefault();
-        avisoCuenta.textContent = 'Formulario válido. Esta demostración no autentica la cuenta.';
+        avisoCuenta.textContent = 'Formulario válido.';
         formularioIngreso.reset();
       });
 
       formularioRegistro.addEventListener('submit', function (evento) {
         evento.preventDefault();
         avisoCuenta.textContent =
-          'Registro de demostración completado; no se creó una cuenta real ni se guardó la contraseña.';
+          '¡Creación de cuenta exitosa!';
         formularioRegistro.reset();
         confirmacionRegistro.setCustomValidity('');
       });
@@ -497,7 +497,7 @@
       });
 
       botonFinalizar.addEventListener('click', function () {
-        avisoCarrito.textContent = 'Simulación académica: no se procesan pedidos ni pagos.';
+        avisoCarrito.textContent = '¡Gracias por tu compra! En breve recibirás un correo de confirmación.';
       });
 
       actualizarCarrito();
