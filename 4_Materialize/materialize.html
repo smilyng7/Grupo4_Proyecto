@@ -143,13 +143,14 @@
     <section id="productos" class="section">
       <h2 class="flow-text teal-text text-darken-4 center-align">Nuestros productos</h2>
       <p class="center-align grey-text text-darken-2">Descubre el arte y la tradición de nuestras regiones.</p>
-      <!-- La rejilla usa s12 en móvil y m4 en pantallas medianas para mostrar tres tarjetas por fila. -->
+      <p class="center-align grey-text text-darken-1">Precios referenciales para esta demostración.</p>
+      <!-- La rejilla muestra 1 tarjeta en móvil, 2 en pantallas medianas y 3 en pantallas grandes. -->
       <div class="row">
-        <div class="col s12 m4">
-          <!-- card-content contiene la información; card-action separa y agrupa la acción de compra. -->
+        <div class="col s12 m6 l4">
           <article class="card hoverable z-depth-2 white">
             <div class="card-image amber lighten-3">
-              <img class="responsive-img" src="img/chullo-card.jpg" alt="Chullo de alpaca tejido a mano">
+              <img class="responsive-img" src="../1_css_propio/img/chullo-alpaca.jpg"
+                alt="Chullo de alpaca tejido a mano con patrones andinos">
             </div>
             <div class="card-content white grey-text text-darken-4">
               <p><strong>Chullo de alpaca</strong></p>
@@ -164,10 +165,10 @@
           </article>
         </div>
 
-        <div class="col s12 m4">
+        <div class="col s12 m6 l4">
           <article class="card hoverable z-depth-2 white">
             <div class="card-image teal lighten-4">
-              <img class="responsive-img" src="img/retablo-card.jpg" alt="Retablo ayacuchano">
+              <img class="responsive-img" src="../1_css_propio/img/retablo.jpg" alt="Retablo ayacuchano abierto con escenas artesanales">
             </div>
             <div class="card-content white grey-text text-darken-4">
               <p><strong>Retablo ayacuchano</strong></p>
@@ -182,19 +183,134 @@
           </article>
         </div>
 
-        <div class="col s12 m4">
+        <div class="col s12 m6 l4">
           <article class="card hoverable z-depth-2 white">
             <div class="card-image brown lighten-4">
-              <img class="responsive-img" src="img/ceramica-card.jpg" alt="Cerámica de Chulucanas">
+              <img class="responsive-img" src="../1_css_propio/img/ceramica.jpg"
+                alt="Figuras de cerámica artesanal representando danzantes">
             </div>
             <div class="card-content white grey-text text-darken-4">
-              <p><strong>Cerámica de Chulucanas</strong></p>
+              <p><strong>Danzantes de cerámica</strong></p>
               <p class="teal-text text-darken-4"><strong>S/ 80.00</strong></p>
-              <p>Vasija decorativa con el característico acabado negro pulido de Piura.</p>
+              <p>Figuras modeladas y pintadas a mano que representan parejas de danzantes tradicionales.</p>
             </div>
             <div class="card-action white">
               <button type="button" class="waves-effect waves-light btn teal darken-3 white-text hoverable"
-                data-agregar-carrito data-producto="Cerámica de Chulucanas" data-precio="80"><i
+                data-agregar-carrito data-producto="Danzantes de cerámica" data-precio="80"><i
+                  class="material-icons left">add_shopping_cart</i>Agregar</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="col s12 m6 l4">
+          <article class="card hoverable z-depth-2 white">
+            <div class="card-image amber lighten-3">
+              <img class="responsive-img" src="../1_css_propio/img/bolso.jpg"
+                alt="Bolso artesanal tejido con franjas de colores">
+            </div>
+            <div class="card-content white grey-text text-darken-4">
+              <p><strong>Bolso tejido artesanal</strong></p>
+              <p class="teal-text text-darken-4"><strong>S/ 35.00</strong></p>
+              <p>Bolso tejido a mano con fibras resistentes y franjas de colores; práctico para llevar tus objetos del día a día.</p>
+            </div>
+            <div class="card-action white">
+              <button type="button" class="waves-effect waves-light btn teal darken-3 white-text hoverable"
+                data-agregar-carrito data-producto="Bolso tejido artesanal" data-precio="35"><i
+                  class="material-icons left">add_shopping_cart</i>Agregar</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="col s12 m6 l4">
+          <article class="card hoverable z-depth-2 white">
+            <div class="card-image brown lighten-4">
+              <img class="responsive-img" src="../1_css_propio/img/jarra.jpg"
+                alt="Jarra y bandeja tejidas con motivos geométricos">
+            </div>
+            <div class="card-content white grey-text text-darken-4">
+              <p><strong>Jarra y bandeja tejidas</strong></p>
+              <p class="teal-text text-darken-4"><strong>S/ 95.00</strong></p>
+              <p>Conjunto decorativo de fibras trenzadas con diseños geométricos en tonos tierra y negros.</p>
+            </div>
+            <div class="card-action white">
+              <button type="button" class="waves-effect waves-light btn teal darken-3 white-text hoverable"
+                data-agregar-carrito data-producto="Jarra y bandeja tejidas" data-precio="95"><i
+                  class="material-icons left">add_shopping_cart</i>Agregar</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="col s12 m6 l4">
+          <article class="card hoverable z-depth-2 white">
+            <div class="card-image amber lighten-3">
+              <img class="responsive-img" src="../1_css_propio/img/torito.jpg"
+                alt="Toritos de Pucará decorados con motivos florales coloridos">
+            </div>
+            <div class="card-content white grey-text text-darken-4">
+              <p><strong>Torito de Pucará</strong></p>
+              <p class="teal-text text-darken-4"><strong>S/ 55.00</strong></p>
+              <p>Figura tradicional de cerámica, decorada a mano con flores y colores vivos para adornar el hogar.</p>
+            </div>
+            <div class="card-action white">
+              <button type="button" class="waves-effect waves-light btn teal darken-3 white-text hoverable"
+                data-agregar-carrito data-producto="Torito de Pucará" data-precio="55"><i
+                  class="material-icons left">add_shopping_cart</i>Agregar</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="col s12 m6 l4">
+          <article class="card hoverable z-depth-2 white">
+            <div class="card-image teal lighten-4">
+              <img class="responsive-img" src="../1_css_propio/img/lupaca.jpg"
+                alt="Ave decorativa tejida a mano con fibras de colores">
+            </div>
+            <div class="card-content white grey-text text-darken-4">
+              <p><strong>Ave tejida de fibra natural</strong></p>
+              <p class="teal-text text-darken-4"><strong>S/ 40.00</strong></p>
+              <p>Adorno artesanal con forma de ave, elaborado con fibras trenzadas y detalles multicolores.</p>
+            </div>
+            <div class="card-action white">
+              <button type="button" class="waves-effect waves-light btn teal darken-3 white-text hoverable"
+                data-agregar-carrito data-producto="Ave tejida de fibra natural" data-precio="40"><i
+                  class="material-icons left">add_shopping_cart</i>Agregar</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="col s12 m6 l4">
+          <article class="card hoverable z-depth-2 white">
+            <div class="card-image amber lighten-3">
+              <img class="responsive-img" src="../1_css_propio/img/pilares.jpg"
+                alt="Piezas de cerámica decoradas con flores y mariposas">
+            </div>
+            <div class="card-content white grey-text text-darken-4">
+              <p><strong>Set de cerámica floral</strong></p>
+              <p class="teal-text text-darken-4"><strong>S/ 75.00</strong></p>
+              <p>Piezas decorativas de cerámica con relieves y motivos florales y de mariposas pintados a mano.</p>
+            </div>
+            <div class="card-action white">
+              <button type="button" class="waves-effect waves-light btn teal darken-3 white-text hoverable"
+                data-agregar-carrito data-producto="Set de cerámica floral" data-precio="75"><i
+                  class="material-icons left">add_shopping_cart</i>Agregar</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="col s12 m6 l4">
+          <article class="card hoverable z-depth-2 white">
+            <div class="card-image brown lighten-4">
+              <img class="responsive-img" src="../1_css_propio/img/vasijas.jpg"
+                alt="Conjunto de vasijas artesanales con patrones geométricos">
+            </div>
+            <div class="card-content white grey-text text-darken-4">
+              <p><strong>Vasijas decorativas</strong></p>
+              <p class="teal-text text-darken-4"><strong>S/ 110.00</strong></p>
+              <p>Conjunto de vasijas de cerámica con formas variadas y patrones geométricos pintados en tonos tierra.</p>
+            </div>
+            <div class="card-action white">
+              <button type="button" class="waves-effect waves-light btn teal darken-3 white-text hoverable"
+                data-agregar-carrito data-producto="Vasijas decorativas" data-precio="110"><i
                   class="material-icons left">add_shopping_cart</i>Agregar</button>
             </div>
           </article>
