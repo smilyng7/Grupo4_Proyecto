@@ -157,43 +157,63 @@
   <main>
 
     <!-- PORTADA CON EL BANNER OSCURECIDO -->
-    <section id="inicio" class="scrollspy no-autoinit" aria-labelledby="titulo-inicio">
+    <section id="inicio" class="scrollspy no-autoinit" aria-label="Bienvenido al Bazar del Runa">
       <article class="card z-depth-2">
+
         <div class="card-image">
           <img src="banner.png" alt="Artesanías peruanas exhibidas en un mercado tradicional" class="responsive-img">
 
+          <!-- Pantallas grandes: logo y contenido sobre el banner. -->
           <div class="row">
-            <div class="card-title col s12 center-align hide-on-small-only">
-              <span class="circle z-depth-2"
-                style="display: block; width: 22vw; max-width: 175px; min-width: 130px; aspect-ratio: 1 / 1; margin: 20px auto 12px auto; overflow: hidden; border: 3px solid #f2b134;">
-                <img src="../1_css_propio/img/logo-artesania.jpg" alt="Logo del Bazar del Runa: artesanías peruanas"
-                  style="display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.4);">
-              </span>
-              <h1 id="titulo-inicio" class="flow-text">
+            <div class="card-title col s12 center-align hide-on-med-and-down">
+
+              <!-- La columna limita el ancho del logo dentro del banner. -->
+              <div class="row">
+                <div class="col s2 offset-s5">
+                  <img src="../1_css_propio/img/logo-artesania.jpg" alt="Logo del Bazar del Runa"
+                    class="responsive-img z-depth-2">
+                </div>
+              </div>
+
+              <div id="titulo-inicio-escritorio" class="flow-text white-text" role="heading" aria-level="1">
                 <strong>Bienvenido al Bazar del Runa</strong>
-              </h1>
+              </div>
 
-              <p class="amber-text text-lighten-2">
-                <strong>Artesanía peruana hecha a mano</strong>
-              </p>
+              <div class="amber-text text-lighten-2">
+                <small>
+                  <strong>Artesanía peruana hecha a mano</strong>
+                </small>
+              </div>
 
-              <p>
+              <div class="section">
                 <a href="#productos"
                   class="btn amber darken-2 brown-text text-darken-4 waves-effect waves-light z-depth-1">
                   Ver productos
                 </a>
+
                 <a href="#modal-nosotros" class="btn-flat white-text waves-effect modal-trigger">
                   Conócenos
                 </a>
-              </p>
+              </div>
+
             </div>
           </div>
         </div>
 
-        <div class="card-content center-align hide-on-med-and-up">
-          <img src="../1_css_propio/img/logo-artesania.jpg" alt="" width="120" class="circle responsive-img z-depth-2">
+        <!--
+      Hasta 992 px de ancho disponible, incluido al aumentar el zoom:
+      el contenido pasa debajo de la imagen y ocupa su propia altura.
+    -->
+        <div class="card-content amber lighten-5 center-align hide-on-large-only">
 
-          <h1 class="flow-text red-text text-darken-4">
+          <div class="row">
+            <div class="col s6 offset-s3 m4 offset-m4">
+              <img src="../1_css_propio/img/logo-artesania.jpg" alt="Logo del Bazar del Runa" width="180"
+                class="circle responsive-img z-depth-2">
+            </div>
+          </div>
+
+          <h1 id="titulo-inicio" class="flow-text red-text text-darken-4">
             <strong>Bienvenido al Bazar del Runa</strong>
           </h1>
 
@@ -201,20 +221,33 @@
             <strong>Artesanía peruana hecha a mano</strong>
           </p>
 
-          <p>
-            Piezas únicas elaboradas por artesanos de Cusco, Ayacucho y Piura.
-            Llevamos la tradición del Perú hasta tu hogar.
-          </p>
+          <div class="section">
+            <p>
+              Piezas únicas elaboradas por artesanos de Cusco, Ayacucho y Piura.
+              Llevamos la tradición del Perú hasta tu hogar.
+            </p>
+          </div>
 
-          <p>
-            <a href="#productos" class="btn amber darken-2 brown-text text-darken-4 waves-effect waves-light">
-              Ver productos
-            </a>
-            <a href="#modal-nosotros" class="btn-flat red-text text-darken-4 waves-effect modal-trigger">
-              Conócenos
-            </a>
-          </p>
+          <div class="row">
+            <div class="col s12 m6">
+              <div class="section no-pad-top">
+                <a href="#productos" class="btn amber darken-2 brown-text text-darken-4 waves-effect waves-light">
+                  Ver productos
+                </a>
+              </div>
+            </div>
+
+            <div class="col s12 m6">
+              <div class="section no-pad-top">
+                <a href="#modal-nosotros" class="btn-flat red-text text-darken-4 waves-effect modal-trigger">
+                  Conócenos
+                </a>
+              </div>
+            </div>
+          </div>
+
         </div>
+
       </article>
     </section>
 
