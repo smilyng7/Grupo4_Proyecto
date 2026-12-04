@@ -7,49 +7,10 @@
   <title>Bazar del Runa | Arte y Tradición Peruana</title>
   <link rel="icon" type="image/jpeg" href="../1_css_propio/img/logo-artesania.jpg">
 
-  <!-- Materialize CSS 1.0.0 e íconos Material Design por CDN -->
+  <!-- Materialize 1.0.0 incluye prefijos de navegador como -webkit- y -ms- junto con las reglas estándar. -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
   <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
   <link rel="preload" as="image" href="banner.png">
-  <style>
-    @font-face {
-      font-family: "Cinzel";
-      src:
-        url("../1_css_propio/fonts/Cinzel-Regular.woff2") format("woff2"),
-        url("../1_css_propio/fonts/Cinzel-Regular.woff") format("woff"),
-        url("../1_css_propio/fonts/Cinzel-VariableFont_wght.ttf") format("truetype");
-      font-weight: normal;
-      font-style: normal;
-      font-display: swap;
-    }
-
-    body {
-      font-family: "Cinzel", Georgia, "Times New Roman", serif;
-    }
-
-    #productos article.card {
-      border-radius: 12px;
-      overflow: hidden;
-    }
-
-    #nosotros .esencia-titulo {
-      font-size: 16px;
-    }
-
-    #nosotros .nosotros-cajas {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: stretch;
-    }
-
-    #nosotros .nosotros-cajas > .col {
-      display: flex;
-    }
-
-    #nosotros .caja-nosotros {
-      width: 100%;
-    }
-  </style>
 </head>
 
 <body class="grey lighten-4 grey-text text-darken-4">
@@ -58,47 +19,65 @@
   <img id="logo-fuente" src="../1_css_propio/img/logo-artesania.jpg" alt="" hidden>
 
   <!-- =====================================================================
-       REQUISITO 1: BARRA DE NAVEGACIÓN DE MATERIALIZE (nav y nav-wrapper)
+       BARRA DE NAVEGACIÓN DE MATERIALIZE (nav y nav-wrapper)
        ===================================================================== -->
   <header class="navbar-fixed">
-    <nav class="brown darken-4 z-depth-2">
-      <div class="nav-wrapper container">
-        <a href="#inicio" class="brand-logo left amber-text text-lighten-3 valign-wrapper">
-          <canvas data-sello data-borde="2" width="38" height="38" class="circle z-depth-1 hide-on-small-only" aria-hidden="true"></canvas>
-          <span>&nbsp;Bazar del Runa</span>
+    <nav class="brown darken-4 z-depth-2" aria-label="Navegación principal">
+      <div class="nav-wrapper">
+        <a href="#inicio" class="brand-logo left amber-text text-lighten-3">
+          <span class="valign-wrapper">
+            <canvas data-sello data-borde="2" width="38" height="38" class="circle z-depth-1 hide-on-small-only"
+              aria-hidden="true"></canvas>
+            <span>&nbsp;Bazar del Runa</span>
+          </span>
         </a>
 
-        <!-- Botón de menú lateral para dispositivos móviles -->
-        <a href="#menu-movil" data-target="menu-movil" class="sidenav-trigger right amber-text text-lighten-3">
+        <!-- Hasta 992 px, sidenav-trigger abre la navegación lateral. -->
+        <a href="#menu-movil" data-target="menu-movil" class="sidenav-trigger right amber-text text-lighten-3"
+          aria-label="Abrir menú">
           <i class="material-icons">menu</i>
         </a>
 
-        <!-- Navegación principal de escritorio -->
+        <!-- Desde 993 px, hide-on-med-and-down deja visible la navegación de escritorio. -->
         <ul class="right hide-on-med-and-down">
           <li><a href="#inicio" class="grey-text text-lighten-4">Inicio</a></li>
           <li><a href="#nosotros" class="grey-text text-lighten-4">Nosotros</a></li>
           <li><a href="#productos" class="grey-text text-lighten-4">Catálogo</a></li>
           <li><a href="#contacto" class="grey-text text-lighten-4">Contacto</a></li>
           <li>
-            <a href="#modal-carrito" class="modal-trigger amber-text text-lighten-3">
+            <a href="#login" class="btn amber darken-2 brown-text text-darken-4 waves-effect" data-enlace-cuenta>
+              Iniciar sesión
+            </a>
+          </li>
+          <li>
+            <a href="#modal-carrito" class="modal-trigger amber-text text-lighten-3" aria-label="Bolsa de compras">
               <i class="material-icons left">shopping_bag</i>
               <span id="carrito-contador" class="new badge red darken-4" data-badge-caption="">0</span>
             </a>
           </li>
         </ul>
       </div>
+      <div class="valign-wrapper" aria-hidden="true"><canvas data-franja height="8"></canvas></div>
     </nav>
   </header>
 
   <!-- Menú lateral móvil (Sidenav) -->
   <ul id="menu-movil" class="sidenav white">
     <li><a class="subheader red-text text-darken-4"><strong>Bazar del Runa</strong></a></li>
-    <li><div class="divider"></div></li>
+    <li>
+      <div class="divider"></div>
+    </li>
     <li><a href="#inicio" class="sidenav-close"><i class="material-icons">home</i>Inicio</a></li>
     <li><a href="#nosotros" class="sidenav-close"><i class="material-icons">storefront</i>Nosotros</a></li>
     <li><a href="#productos" class="sidenav-close"><i class="material-icons">grid_view</i>Catálogo</a></li>
     <li><a href="#contacto" class="sidenav-close"><i class="material-icons">mail</i>Contacto</a></li>
-    <li><div class="divider"></div></li>
+    <li>
+      <a href="#login" class="sidenav-close"><i class="material-icons">person</i><span data-enlace-cuenta>Iniciar
+          sesión</span></a>
+    </li>
+    <li>
+      <div class="divider"></div>
+    </li>
     <li>
       <a href="#modal-carrito" class="modal-trigger sidenav-close">
         <i class="material-icons">shopping_bag</i>
@@ -109,43 +88,38 @@
 
   <main>
     <!-- =====================================================================
-         SECCIÓN INICIO (Fondo Dark Red institucional + Franja de propuesta de valor)
+         SECCIÓN INICIO
          ===================================================================== -->
     <section id="inicio" class="scrollspy no-autoinit">
-      <!-- Cintillo superior con paleta textil andina (Grid de 12 columnas) -->
-      <div class="row no-pad-bot" aria-hidden="true">
-        <div class="col s2 no-padding red darken-4"><div class="divider transparent"></div></div>
-        <div class="col s2 no-padding amber darken-2"><div class="divider transparent"></div></div>
-        <div class="col s2 no-padding teal darken-3"><div class="divider transparent"></div></div>
-        <div class="col s2 no-padding red darken-3"><div class="divider transparent"></div></div>
-        <div class="col s2 no-padding amber darken-2"><div class="divider transparent"></div></div>
-        <div class="col s2 no-padding teal darken-3"><div class="divider transparent"></div></div>
-      </div>
-
       <div class="parallax-container valign-wrapper">
         <div class="parallax">
           <img src="banner.png" alt="" width="2172" height="724" fetchpriority="high">
         </div>
+        <div class="parallax no-autoinit" aria-hidden="true"><canvas id="sombra-banner" height="500"></canvas></div>
         <div class="container section center-align white-text">
-          <canvas data-sello data-borde="4" width="145" height="145" class="circle z-depth-3"
+          <canvas data-sello data-borde="4" width="126" height="126" class="circle z-depth-3"
             aria-label="Emblema oficial de Bazar del Runa"></canvas>
 
-          <h3 class="amber-text text-lighten-3"><strong>Arte Peruano Hecho a Mano</strong></h3>
+          <!-- Los adornos del título aparecen desde 993 px para que el texto quepa en pantallas estrechas. -->
+          <h1 class="amber-text text-lighten-3">
+            <strong><span class="flow-text hide-on-med-and-down" aria-hidden="true">&lt;&lt;&lt;&lt;&lt;</span>
+              Bazar el Runa <span class="flow-text hide-on-med-and-down"
+                aria-hidden="true">&gt;&gt;&gt;&gt;&gt;</span></strong>
+          </h1>
           <p class="flow-text grey-text text-lighten-4">
             Piezas únicas elaboradas por maestros artesanos de Cusco, Ayacucho y Piura.
           </p>
-          <p class="grey-text text-lighten-3">
+          <p class="grey-text text-lighten-3 hide-on-small-only">
             Preservamos técnicas ancestrales mediante comercio directo y justo, llevando identidad y calidez a tu hogar.
           </p>
 
           <div class="section">
-            <a href="#productos"
-              class="btn-large amber darken-2 brown-text text-darken-4 waves-effect waves-light z-depth-2">
+            <a href="#productos" class="btn amber darken-2 brown-text text-darken-4 waves-effect waves-light z-depth-2">
               <i class="material-icons left">explore</i>
               <strong>Explorar catálogo</strong>
             </a>
             <a href="#modal-nosotros"
-              class="btn-large brown darken-4 amber-text text-lighten-3 waves-effect waves-light modal-trigger z-depth-2">
+              class="btn brown darken-4 amber-text text-lighten-3 waves-effect waves-light modal-trigger z-depth-2">
               <i class="material-icons left">info_outline</i>
               <strong>Nuestra historia</strong>
             </a>
@@ -153,8 +127,8 @@
         </div>
       </div>
 
-      <!-- REQUISITO 2: GRID DE MATERIALIZE (row + col s12 m4) - Pilares del taller -->
-      <div class="brown darken-4 white-text">
+      <!-- La cuadrícula usa s12 para apilar los beneficios y m4 para mostrar tres columnas desde 601 px. -->
+      <div class="section no-pad-top brown darken-4 white-text">
         <div class="container">
           <div class="row center-align section no-pad-bot">
             <div class="col s12 m4">
@@ -184,21 +158,26 @@
     </section>
 
     <!-- =====================================================================
-         SECCIÓN NOSOTROS (Cajas con borde mediante card + collection)
+         SECCIÓN NOSOTROS
          ===================================================================== -->
-    <section id="nosotros" class="section grey lighten-3 scrollspy no-autoinit">
+    <section id="nosotros" class="section amber lighten-5 scrollspy no-autoinit">
       <div class="container section">
         <div class="center-align">
-          <h4 class="red-text text-darken-4"><strong>Quiénes Somos</strong></h4>
+          <h2 class="red-text text-darken-4"><strong>Quiénes somos</strong></h2>
+          <div class="row" aria-hidden="true">
+            <div class="col s4 offset-s4 m2 offset-m5">
+              <div class="divider amber darken-2"></div>
+            </div>
+          </div>
           <p class="grey-text text-darken-1">El valor humano detrás de cada pieza tradicional del Perú</p>
         </div>
 
-        <div class="row section nosotros-cajas">
+        <div class="row section">
           <!-- Tarjeta institucional con borde -->
           <div class="col s12 m6">
-            <div class="card collection white z-depth-1 hoverable caja-nosotros">
+            <div class="card collection white z-depth-1 hoverable">
               <div class="card-content">
-                <span class="card-title esencia-titulo red-text text-darken-4"><strong>Nuestra esencia</strong></span>
+                <span class="card-title red-text text-darken-4"><strong>Nuestra esencia</strong></span>
                 <p>
                   En lengua quechua, <strong class="red-text text-darken-4">runa</strong> significa «persona».
                   Detrás de cada tejido, retablo y vasija existe una familia y un legado cultural vivo.
@@ -210,8 +189,7 @@
                 </p>
               </div>
               <div class="card-action">
-                <a href="#modal-nosotros"
-                  class="btn red darken-4 waves-effect waves-light modal-trigger z-depth-1">
+                <a href="#modal-nosotros" class="btn red darken-4 waves-effect waves-light modal-trigger z-depth-1">
                   Conocer más
                 </a>
               </div>
@@ -220,21 +198,25 @@
 
           <!-- Lista de valores con borde y avatares circulares -->
           <div class="col s12 m6">
-            <ul class="collection z-depth-1 caja-nosotros">
+            <ul class="collection z-depth-1">
+              <li class="divider teal darken-3" aria-hidden="true"></li>
               <li class="collection-item avatar white">
                 <i class="material-icons circle red darken-4">auto_awesome</i>
                 <span class="title red-text text-darken-4"><strong>Tradición Viva</strong></span>
-                <p class="grey-text text-darken-2">Técnicas ancestrales de tejido, tallado y alfarería transmitidas por generaciones.</p>
+                <p class="grey-text text-darken-2">Técnicas ancestrales de tejido, tallado y alfarería transmitidas por
+                  generaciones.</p>
               </li>
               <li class="collection-item avatar white">
                 <i class="material-icons circle amber darken-2 brown-text text-darken-4">groups</i>
                 <span class="title red-text text-darken-4"><strong>Impacto Comunitario</strong></span>
-                <p class="grey-text text-darken-2">Adquisición directa en talleres rurales sin intermediarios comerciales.</p>
+                <p class="grey-text text-darken-2">Adquisición directa en talleres rurales sin intermediarios
+                  comerciales.</p>
               </li>
               <li class="collection-item avatar white">
                 <i class="material-icons circle teal darken-3">verified</i>
                 <span class="title red-text text-darken-4"><strong>Materiales Nobles</strong></span>
-                <p class="grey-text text-darken-2">Fibra natural de alpaca, arcilla seleccionada, tintes vegetales y madera.</p>
+                <p class="grey-text text-darken-2">Fibra natural de alpaca, arcilla seleccionada, tintes vegetales y
+                  madera.</p>
               </li>
             </ul>
           </div>
@@ -243,8 +225,8 @@
     </section>
 
     <!-- =====================================================================
-         REQUISITO 2, 3 y 4: CATÁLOGO DE PRODUCTOS
-         - Grid: row + col s12 m4 (1 columna en móvil, 3 en escritorio)
+         CATÁLOGO DE PRODUCTOS
+         - Grid: s12 muestra una tarjeta por fila y m4 muestra tres desde 601 px.
          - Tarjetas con borde exterior (card collection) y separador interior (divider)
          - Etiquetas <img> dentro de .card-image (Materialize aplica width: 100%)
            recortadas proporcionalmente sin deformación ni espacios vacíos
@@ -252,9 +234,15 @@
     <section id="productos" class="section grey lighten-4 scrollspy no-autoinit">
       <div class="container section">
         <div class="center-align">
-          <h4 class="red-text text-darken-4"><strong>Catálogo Artesanal</strong></h4>
+          <h2 class="red-text text-darken-4"><strong>Catálogo artesanal</strong></h2>
+          <div class="row" aria-hidden="true">
+            <div class="col s4 offset-s4 m2 offset-m5">
+              <div class="divider amber darken-2"></div>
+            </div>
+          </div>
           <p class="flow-text grey-text text-darken-2">
-            Colección seleccionada con <span class="chip red darken-4 white-text"><strong>20 % de descuento</strong></span> directo de taller
+            Colección seleccionada con <span class="chip red darken-4 white-text"><strong>20 % de
+                descuento</strong></span> directo de taller
           </p>
         </div>
 
@@ -264,7 +252,8 @@
           <div class="col s12 m4">
             <article id="pieza-chullo" class="card collection white hoverable z-depth-2">
               <div class="card-image">
-                <img src="../1_css_propio/img/chullo-alpaca.jpg" data-cover alt="Chullo de alpaca tejido a mano" class="activator">
+                <img src="../1_css_propio/img/chullo-alpaca.jpg" data-cover alt="Chullo de alpaca tejido a mano"
+                  class="activator">
               </div>
               <div class="divider"></div>
               <div class="card-content center-align">
@@ -282,7 +271,8 @@
                 <span class="card-title red-text text-darken-4">
                   <strong>Chullo de alpaca</strong><i class="material-icons right">close</i>
                 </span>
-                <p class="grey-text text-darken-2">Elaborado en telar tradicional en comunidades altoandinas de Cusco con iconografía geométrica.</p>
+                <p class="grey-text text-darken-2">Elaborado en telar tradicional en comunidades altoandinas de Cusco
+                  con iconografía geométrica.</p>
               </div>
               <div class="card-action center-align">
                 <button type="button" class="btn red darken-4 waves-effect waves-light z-depth-1 btn-agregar"
@@ -297,7 +287,8 @@
           <div class="col s12 m4">
             <article id="pieza-torito" class="card collection white hoverable z-depth-2">
               <div class="card-image">
-                <img src="../1_css_propio/img/torito.jpg" data-cover alt="Torito de Pucará decorado a mano" class="activator">
+                <img src="../1_css_propio/img/torito.jpg" data-cover alt="Torito de Pucará decorado a mano"
+                  class="activator">
               </div>
               <div class="divider"></div>
               <div class="card-content center-align">
@@ -315,7 +306,8 @@
                 <span class="card-title red-text text-darken-4">
                   <strong>Torito de Pucará</strong><i class="material-icons right">close</i>
                 </span>
-                <p class="grey-text text-darken-2">Pieza de arcilla cocida y esmaltada a mano, símbolo andino de protección y prosperidad en el hogar.</p>
+                <p class="grey-text text-darken-2">Pieza de arcilla cocida y esmaltada a mano, símbolo andino de
+                  protección y prosperidad en el hogar.</p>
               </div>
               <div class="card-action center-align">
                 <button type="button" class="btn red darken-4 waves-effect waves-light z-depth-1 btn-agregar"
@@ -348,7 +340,8 @@
                 <span class="card-title red-text text-darken-4">
                   <strong>Canasta artesanal</strong><i class="material-icons right">close</i>
                 </span>
-                <p class="grey-text text-darken-2">Cestería teñida con pigmentos botánicos y trenzada a mano por maestras artesanas locales.</p>
+                <p class="grey-text text-darken-2">Cestería teñida con pigmentos botánicos y trenzada a mano por
+                  maestras artesanas locales.</p>
               </div>
               <div class="card-action center-align">
                 <button type="button" class="btn red darken-4 waves-effect waves-light z-depth-1 btn-agregar"
@@ -384,7 +377,8 @@
                 <span class="card-title red-text text-darken-4">
                   <strong>Retablo ayacuchano</strong><i class="material-icons right">close</i>
                 </span>
-                <p class="grey-text text-darken-2">Caja de madera policromada con motivos florales y figuras modeladas en pasta artesanal.</p>
+                <p class="grey-text text-darken-2">Caja de madera policromada con motivos florales y figuras modeladas
+                  en pasta artesanal.</p>
               </div>
               <div class="card-action center-align">
                 <button type="button" class="btn red darken-4 waves-effect waves-light z-depth-1 btn-agregar"
@@ -417,7 +411,8 @@
                 <span class="card-title red-text text-darken-4">
                   <strong>Cerámica Chulucanas</strong><i class="material-icons right">close</i>
                 </span>
-                <p class="grey-text text-darken-2">Técnica ancestral de paleteado y ahumado con hojas de mango originaria del norte peruano.</p>
+                <p class="grey-text text-darken-2">Técnica ancestral de paleteado y ahumado con hojas de mango
+                  originaria del norte peruano.</p>
               </div>
               <div class="card-action center-align">
                 <button type="button" class="btn red darken-4 waves-effect waves-light z-depth-1 btn-agregar"
@@ -450,7 +445,8 @@
                 <span class="card-title red-text text-darken-4">
                   <strong>Cerámica andina</strong><i class="material-icons right">close</i>
                 </span>
-                <p class="grey-text text-darken-2">Conjunto utilitario y decorativo pintado a pincel fino con engobes minerales naturales.</p>
+                <p class="grey-text text-darken-2">Conjunto utilitario y decorativo pintado a pincel fino con engobes
+                  minerales naturales.</p>
               </div>
               <div class="card-action center-align">
                 <button type="button" class="btn red darken-4 waves-effect waves-light z-depth-1 btn-agregar"
@@ -486,7 +482,8 @@
                 <span class="card-title red-text text-darken-4">
                   <strong>Cesta ave en fibra</strong><i class="material-icons right">close</i>
                 </span>
-                <p class="grey-text text-darken-2">Cesta decorativa tejida en espiral con fibras vegetales teñidas de forma sostenible.</p>
+                <p class="grey-text text-darken-2">Cesta decorativa tejida en espiral con fibras vegetales teñidas de
+                  forma sostenible.</p>
               </div>
               <div class="card-action center-align">
                 <button type="button" class="btn red darken-4 waves-effect waves-light z-depth-1 btn-agregar"
@@ -519,7 +516,8 @@
                 <span class="card-title red-text text-darken-4">
                   <strong>Vasijas murales</strong><i class="material-icons right">close</i>
                 </span>
-                <p class="grey-text text-darken-2">Cerámica artesanal de pared moldeada y policromada a mano con detalles botánicos.</p>
+                <p class="grey-text text-darken-2">Cerámica artesanal de pared moldeada y policromada a mano con
+                  detalles botánicos.</p>
               </div>
               <div class="card-action center-align">
                 <button type="button" class="btn red darken-4 waves-effect waves-light z-depth-1 btn-agregar"
@@ -552,7 +550,8 @@
                 <span class="card-title red-text text-darken-4">
                   <strong>Cántaros ceremoniales</strong><i class="material-icons right">close</i>
                 </span>
-                <p class="grey-text text-darken-2">Vasijas pintadas a mano con trazos geométricos inspirados en la cosmovisión peruana.</p>
+                <p class="grey-text text-darken-2">Vasijas pintadas a mano con trazos geométricos inspirados en la
+                  cosmovisión peruana.</p>
               </div>
               <div class="card-action center-align">
                 <button type="button" class="btn red darken-4 waves-effect waves-light z-depth-1 btn-agregar"
@@ -566,12 +565,114 @@
       </div>
     </section>
 
+    <!-- La tarjeta de acceso ocupa 12 columnas en móvil, 8 desde 601 px y 6 desde 993 px. -->
+    <section id="login" class="section amber lighten-5 scrollspy no-autoinit" aria-labelledby="titulo-cuenta">
+      <div class="container section">
+        <h2 id="titulo-cuenta" class="center-align red-text text-darken-4" tabindex="-1"><strong>Cuenta de
+            usuario</strong></h2>
+        <div class="row" aria-hidden="true">
+          <div class="col s4 offset-s4 m2 offset-m5">
+            <div class="divider amber darken-2"></div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col s12 m8 offset-m2 l6 offset-l3">
+            <div class="card white z-depth-2">
+              <div class="valign-wrapper" aria-hidden="true"><canvas data-franja height="5"></canvas></div>
+              <div id="panel-acceso" class="card-content">
+                <div class="row" role="group" aria-label="Acceso a tu cuenta">
+                  <button id="mostrar-login" type="button"
+                    class="btn-flat col s6 no-padding red darken-4 white-text waves-effect" aria-controls="form-login"
+                    aria-pressed="true">Iniciar sesión</button>
+                  <button id="mostrar-registro" type="button"
+                    class="btn-flat col s6 no-padding amber lighten-4 brown-text text-darken-4 waves-effect"
+                    aria-controls="form-registro" aria-pressed="false">Regístrate</button>
+                </div>
+
+                <form id="form-login" method="post">
+                  <p class="center-align brown-text text-darken-3">Ingresa con tu correo y contraseña.</p>
+                  <div class="input-field">
+                    <input id="login-correo" name="correo" type="email" autocomplete="email" maxlength="254" required>
+                    <label for="login-correo" class="grey-text text-darken-2">Correo electrónico</label>
+                  </div>
+                  <div class="input-field">
+                    <input id="login-clave" name="clave" type="password" autocomplete="current-password" required>
+                    <label for="login-clave" class="grey-text text-darken-2">Contraseña</label>
+                  </div>
+                  <label>
+                    <input type="checkbox" name="recordar" class="filled-in">
+                    <span class="grey-text text-darken-3">Recordarme</span>
+                  </label>
+                  <p id="error-login" class="red-text text-darken-4" role="alert"></p>
+                  <div class="row section no-pad-bot">
+                    <button type="submit"
+                      class="btn col s12 red darken-4 waves-effect waves-light z-depth-1">Ingresar</button>
+                  </div>
+                  <p class="center-align"><button type="button" class="btn-flat red-text text-darken-4 waves-effect"
+                      data-modo-cuenta="registro">Regístrate aquí</button></p>
+                </form>
+
+                <form id="form-registro" method="post" hidden>
+                  <p class="center-align brown-text text-darken-3">Crea tu cuenta para explorar las piezas del bazar.
+                  </p>
+                  <div class="input-field">
+                    <input id="reg-nombre" name="nombre" type="text" autocomplete="name" minlength="2" maxlength="80"
+                      required>
+                    <label for="reg-nombre" class="grey-text text-darken-2">Nombre completo</label>
+                  </div>
+                  <div class="input-field">
+                    <input id="reg-correo" name="correo" type="email" autocomplete="email" maxlength="254" required>
+                    <label for="reg-correo" class="grey-text text-darken-2">Correo electrónico</label>
+                  </div>
+                  <div class="input-field">
+                    <input id="reg-clave" name="clave" type="password" autocomplete="new-password" minlength="6"
+                      aria-describedby="ayuda-clave" required>
+                    <label for="reg-clave" class="grey-text text-darken-2">Contraseña</label>
+                    <span id="ayuda-clave" class="helper-text">Usa al menos 6 caracteres.</span>
+                  </div>
+                  <div class="input-field">
+                    <input id="reg-confirmar" name="confirmar" type="password" autocomplete="new-password" required>
+                    <label for="reg-confirmar" class="grey-text text-darken-2">Confirmar contraseña</label>
+                  </div>
+                  <p id="error-registro" class="red-text text-darken-4" role="alert"></p>
+                  <div class="row section no-pad-bot">
+                    <button type="submit"
+                      class="btn col s12 amber darken-2 brown-text text-darken-4 waves-effect z-depth-1">Crear
+                      cuenta</button>
+                  </div>
+                  <p class="center-align"><button type="button" class="btn-flat red-text text-darken-4 waves-effect"
+                      data-modo-cuenta="login">Ya tengo cuenta</button></p>
+                </form>
+              </div>
+
+              <div id="panel-sesion" class="card-content center-align" hidden>
+                <i class="material-icons medium teal-text text-darken-3" aria-hidden="true">account_circle</i>
+                <h3 id="nombre-sesion" class="card-title red-text text-darken-4" tabindex="-1"></h3>
+                <p>Has iniciado sesión.</p>
+                <div class="section no-pad-bot">
+                  <button id="cerrar-sesion" type="button" class="btn-flat red-text text-darken-4 waves-effect">Cerrar
+                    sesión</button>
+                </div>
+              </div>
+            </div>
+            <p id="estado-cuenta" class="center-align red-text text-darken-4" role="status"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- =====================================================================
-         SECCIÓN CONTACTO / BOLETÍN (Fondo Dark Red + Card con borde)
+         SECCIÓN CONTACTO / BOLETÍN
          ===================================================================== -->
     <section id="contacto" class="section red darken-4 white-text center-align scrollspy no-autoinit">
       <div class="container section">
-        <h4 class="amber-text text-lighten-3"><strong>Boletín de Novedades</strong></h4>
+        <h2 class="amber-text text-lighten-3"><strong>Boletín de novedades</strong></h2>
+        <div class="row" aria-hidden="true">
+          <div class="col s4 offset-s4 m2 offset-m5">
+            <div class="divider amber darken-2"></div>
+          </div>
+        </div>
         <p class="flow-text grey-text text-lighten-4">
           Recibe notificaciones sobre nuevas colecciones de taller y ediciones limitadas.
         </p>
@@ -600,50 +701,64 @@
   </main>
 
   <!-- =====================================================================
-       PIE DE PÁGINA INSTITUCIONAL
+       PIE DE PÁGINA
        ===================================================================== -->
-  <footer id="pie" class="page-footer brown darken-4 grey-text text-lighten-4">
-    <div class="container">
-      <div class="row">
-        <div class="col s12 m6">
-          <h5 class="amber-text text-lighten-3 valign-wrapper">
-            <canvas data-sello data-borde="2" width="44" height="44" class="circle z-depth-2" aria-hidden="true"></canvas>
-            <span>&nbsp;&nbsp;<strong>Bazar del Runa</strong></span>
-          </h5>
-          <p class="grey-text text-lighten-3">
-            Galería de arte popular y artesanía peruana. Conectamos talleres familiares de los Andes y la costa con hogares que valoran el trabajo hecho a mano.
-          </p>
-        </div>
-        <div class="col s12 m4 offset-m2">
-          <h6 class="amber-text text-lighten-3"><strong>Contacto y Horarios</strong></h6>
-          <ul>
-            <li class="valign-wrapper"><i class="material-icons tiny amber-text text-lighten-3">place</i>&nbsp;Av. Arequipa 1234, Miraflores, Lima</li>
-            <li class="valign-wrapper"><i class="material-icons tiny amber-text text-lighten-3">phone</i>&nbsp;(01) 555-1234</li>
-            <li class="valign-wrapper"><i class="material-icons tiny amber-text text-lighten-3">mail</i>&nbsp;contacto@bazardelruna.pe</li>
-            <li class="valign-wrapper"><i class="material-icons tiny amber-text text-lighten-3">schedule</i>&nbsp;Lun – Sáb: 9:00 a 18:00</li>
-          </ul>
+  <footer id="pie" class="brown darken-4 grey-text text-lighten-4">
+    <div class="valign-wrapper" aria-hidden="true"><canvas data-franja height="8"></canvas></div>
+    <div class="page-footer brown darken-4">
+      <div class="container">
+        <div class="row">
+          <div class="col s12 m6">
+            <h5 class="amber-text text-lighten-3 valign-wrapper">
+              <canvas data-sello data-borde="2" width="44" height="44" class="circle z-depth-2"
+                aria-hidden="true"></canvas>
+              <span>&nbsp;&nbsp;<strong>Bazar del Runa</strong></span>
+            </h5>
+            <p class="grey-text text-lighten-3">
+              Galería de arte popular y artesanía peruana. Conectamos talleres familiares de los Andes y la costa con
+              hogares que valoran el trabajo hecho a mano.
+            </p>
+          </div>
+          <div class="col s12 m4 offset-m2">
+            <h6 class="amber-text text-lighten-3"><strong>Contacto y Horarios</strong></h6>
+            <ul>
+              <li class="valign-wrapper"><i class="material-icons tiny amber-text text-lighten-3">place</i>&nbsp;Av.
+                Arequipa 1234, Miraflores, Lima</li>
+              <li class="valign-wrapper"><i class="material-icons tiny amber-text text-lighten-3">phone</i>&nbsp;(01)
+                555-1234</li>
+              <li class="valign-wrapper"><i
+                  class="material-icons tiny amber-text text-lighten-3">mail</i>&nbsp;contacto@bazardelruna.pe</li>
+              <li class="valign-wrapper"><i class="material-icons tiny amber-text text-lighten-3">schedule</i>&nbsp;Lun
+                –
+                Sáb: 9:00 a 18:00</li>
+            </ul>
+            <a href="https://maps.google.com/?q=Av.+Arequipa+1234,+Lima,+Peru" class="amber-text text-lighten-3"
+              target="_blank" rel="noopener noreferrer">Ver ubicación en mapa</a>
+          </div>
         </div>
       </div>
-    </div>
-    <div class="footer-copyright">
-      <div class="container center-align">
-        © 2026 Bazar del Runa — Arte y Tradición Peruana. Todos los derechos reservados.
+      <div class="footer-copyright">
+        <div class="container center-align">
+          © 2026 Bazar del Runa — Arte y Tradición Peruana. Todos los derechos reservados.
+        </div>
       </div>
     </div>
   </footer>
 
   <!-- =====================================================================
-       REQUISITO 5: COMPONENTES INTERACTIVOS CON JAVASCRIPT (Modales)
+       COMPONENTES INTERACTIVOS CON JAVASCRIPT (Modales)
        ===================================================================== -->
   <!-- Modal 1: Nuestra historia -->
   <div id="modal-nosotros" class="modal white">
     <div class="modal-content">
       <h4 class="red-text text-darken-4"><strong>Tradición que sigue viva</strong></h4>
       <p class="flow-text">
-        En el Bazar del Runa difundimos la riqueza cultural de la artesanía peruana y dignificamos el oficio de las manos que la crean.
+        En el Bazar del Runa difundimos la riqueza cultural de la artesanía peruana y dignificamos el oficio de las
+        manos que la crean.
       </p>
       <p class="grey-text text-darken-2">
-        Cada pieza de textilería cusqueña, retablo ayacuchano o cerámica norteña reúne siglos de historia, técnicas sostenibles y saberes heredados de generación en generación.
+        Cada pieza de textilería cusqueña, retablo ayacuchano o cerámica norteña reúne siglos de historia, técnicas
+        sostenibles y saberes heredados de generación en generación.
       </p>
     </div>
     <div class="modal-footer white">
@@ -665,6 +780,21 @@
     </div>
   </div>
 
+  <div id="modal-bienvenida" class="modal white z-depth-5" role="dialog" aria-modal="true"
+    aria-labelledby="titulo-bienvenida" aria-describedby="mensaje-bienvenida">
+    <div class="valign-wrapper" aria-hidden="true"><canvas data-franja height="8"></canvas></div>
+    <div class="modal-content center-align red darken-4 white-text">
+      <i class="material-icons medium amber-text text-lighten-3" aria-hidden="true">nightlight_round</i>
+      <h2 id="titulo-bienvenida" class="amber-text text-lighten-3"><strong>Bienvenido a Bazar de Runa</strong></h2>
+      <p id="mensaje-bienvenida" class="flow-text"></p>
+    </div>
+    <div class="modal-footer amber lighten-5">
+      <button type="button" class="modal-close btn-flat red-text text-darken-4 waves-effect">Cerrar</button>
+      <a href="#productos" class="modal-close btn amber darken-2 brown-text text-darken-4 waves-effect z-depth-1">Ver
+        catálogo</a>
+    </div>
+  </div>
+
   <!-- Script de Materialize 1.0.0 -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
 
@@ -673,6 +803,32 @@
        ===================================================================== -->
   <script>
     document.addEventListener('DOMContentLoaded', function () {
+      // ResizeObserver ajusta la franja y la sombra al ancho disponible al cambiar de tamaño.
+      const coloresFranja = ['#b71c1c', '#ffa000', '#00695c', '#c2185b'];
+      const decoraciones = new ResizeObserver(function (medidas) {
+        for (const medida of medidas) {
+          const lienzo = medida.target.firstElementChild;
+          lienzo.width = Math.ceil(medida.contentRect.width);
+          const ctx = lienzo.getContext('2d');
+          if (!ctx || !lienzo.width) continue;
+
+          if (lienzo.id === 'sombra-banner') {
+            lienzo.height = Math.ceil(medida.contentRect.height);
+            ctx.fillStyle = 'rgba(24, 14, 10, 0.38)';
+            ctx.fillRect(0, 0, lienzo.width, lienzo.height);
+          } else {
+            const anchoTramo = 30;
+            for (let x = 0; x < lienzo.width; x += anchoTramo) {
+              ctx.fillStyle = coloresFranja[x / anchoTramo % coloresFranja.length];
+              ctx.fillRect(x, 0, anchoTramo, lienzo.height);
+            }
+          }
+        }
+      });
+      document.querySelectorAll('[data-franja], #sombra-banner').forEach(function (lienzo) {
+        decoraciones.observe(lienzo.parentElement);
+      });
+
       // 1. Dibuja el emblema circular recortado con aro dorado en navbar, portada y footer
       const logoFuente = document.getElementById('logo-fuente');
       function dibujarSellos() {
@@ -711,8 +867,7 @@
         logoFuente.addEventListener('load', dibujarSellos, { once: true });
       }
 
-      // 2. Normaliza cada <img> a proporción uniforme 800x540 (cover centrado)
-      //    Materialize aplica automáticamente width: 100% a .card-image img para cubrir toda la caja
+      // Recorta las fotos del catálogo a 800 × 540. Materialize las ajusta al ancho de cada tarjeta.
       document.querySelectorAll('img[data-cover]').forEach(function (img) {
         function ajustarCover() {
           if (!img.naturalWidth || img.dataset.ajustado) return;
@@ -736,7 +891,7 @@
           try {
             img.src = lienzo.toDataURL('image/jpeg', 0.92);
           } catch (e) {
-            // Si se abre localmente por file://, conserva la imagen original al 100% de ancho
+            // Fallback: conserva la imagen original si el navegador impide exportar el lienzo, por ejemplo en file://.
           }
         }
 
@@ -747,13 +902,15 @@
         }
       });
 
-      // 3. Inicialización automática de componentes JS de Materialize (Modal, Dropdown, Sidenav)
+      // AutoInit activa los modales, el menú lateral y el parallax del banner.
       M.AutoInit();
 
-      // 4. ScrollSpy compensado con la altura de la barra fija (64px)
+      // ScrollSpy se inicializa aparte para compensar la altura de la barra fija y su franja.
       M.ScrollSpy.init(document.querySelectorAll('.scrollspy'), {
-        scrollOffset: 64
+        scrollOffset: 72
       });
+
+      iniciarCuenta();
 
       // 5. Lógica interactiva de la bolsa de compras
       const carrito = [];
@@ -808,9 +965,178 @@
         this.reset();
       });
     });
+
+    function iniciarCuenta() {
+      // El prefijo agrupa las cuentas del bazar en el almacenamiento local y evita colisiones con otras claves.
+      const prefijoCuenta = 'bazar-del-runa:cuenta:';
+      const claveSesion = 'bazar-del-runa:sesion';
+      const panelAcceso = document.getElementById('panel-acceso');
+      const panelSesion = document.getElementById('panel-sesion');
+      const formLogin = document.getElementById('form-login');
+      const formRegistro = document.getElementById('form-registro');
+      const botonLogin = document.getElementById('mostrar-login');
+      const botonRegistro = document.getElementById('mostrar-registro');
+      const nombreSesion = document.getElementById('nombre-sesion');
+      const estadoCuenta = document.getElementById('estado-cuenta');
+      const errorLogin = document.getElementById('error-login');
+      const errorRegistro = document.getElementById('error-registro');
+      const modalBienvenida = document.getElementById('modal-bienvenida');
+      const anuncio = M.Modal.getInstance(modalBienvenida);
+      const textoBienvenida = document.getElementById('mensaje-bienvenida');
+      const enlacesCuenta = document.querySelectorAll('[data-enlace-cuenta]');
+
+      function cambiarModo(registro) {
+        formLogin.hidden = registro;
+        formRegistro.hidden = !registro;
+        errorLogin.textContent = '';
+        errorRegistro.textContent = '';
+        estadoCuenta.textContent = '';
+
+        for (const boton of [botonLogin, botonRegistro]) {
+          const activo = boton === (registro ? botonRegistro : botonLogin);
+          boton.setAttribute('aria-pressed', String(activo));
+          for (const clase of ['red', 'darken-4', 'white-text']) boton.classList.toggle(clase, activo);
+          for (const clase of ['amber', 'lighten-4', 'brown-text', 'text-darken-4']) boton.classList.toggle(clase, !activo);
+        }
+      }
+
+      function leerCuenta(correo) {
+        return JSON.parse(localStorage.getItem(prefijoCuenta + correo));
+      }
+
+      function mostrarSesion(cuenta) {
+        panelAcceso.hidden = Boolean(cuenta);
+        panelSesion.hidden = !cuenta;
+        nombreSesion.textContent = cuenta ? 'Hola, ' + cuenta.nombre : '';
+        enlacesCuenta.forEach(function (enlace) {
+          enlace.textContent = cuenta ? 'Mi cuenta' : 'Iniciar sesión';
+        });
+      }
+
+      function guardarSesion(correo, recordar) {
+        // Recordarme guarda la sesión en localStorage. La sesión normal dura lo que dure la pestaña.
+        const actual = recordar ? localStorage : sessionStorage;
+        const anterior = recordar ? sessionStorage : localStorage;
+        actual.setItem(claveSesion, correo);
+        anterior.removeItem(claveSesion);
+      }
+
+      async function derivarClave(clave, sal) {
+        const material = await crypto.subtle.importKey(
+          'raw', new TextEncoder().encode(clave), 'PBKDF2', false, ['deriveBits']
+        );
+        const huella = await crypto.subtle.deriveBits({
+          name: 'PBKDF2', hash: 'SHA-256', salt: Uint8Array.from(sal), iterations: 600000
+        }, material, 256);
+        return Array.from(new Uint8Array(huella), byte => byte.toString(16).padStart(2, '0')).join('');
+      }
+
+      function alEnviar(formulario, error, accion) {
+        const boton = formulario.querySelector('button[type="submit"]');
+        formulario.addEventListener('submit', async function (evento) {
+          evento.preventDefault();
+          if (boton.disabled) return;
+          error.textContent = '';
+          estadoCuenta.textContent = '';
+          // Si falta Web Crypto, el formulario indica cómo abrir la página en un contexto seguro.
+          if (!window.crypto?.subtle) {
+            error.textContent = 'Abre esta página en HTTPS o en localhost para acceder a tu cuenta.';
+            return;
+          }
+
+          boton.disabled = botonLogin.disabled = botonRegistro.disabled = true;
+          try {
+            await accion(new FormData(formulario));
+          } catch (fallo) {
+            error.textContent = 'No se pudo guardar o leer la cuenta en este navegador.';
+          } finally {
+            boton.disabled = botonLogin.disabled = botonRegistro.disabled = false;
+          }
+        });
+      }
+
+      botonLogin.addEventListener('click', () => cambiarModo(false));
+      botonRegistro.addEventListener('click', () => cambiarModo(true));
+      document.querySelectorAll('[data-modo-cuenta]').forEach(function (boton) {
+        boton.addEventListener('click', function () {
+          if (botonLogin.disabled) return;
+          const registro = boton.dataset.modoCuenta === 'registro';
+          cambiarModo(registro);
+          (registro ? botonRegistro : botonLogin).focus();
+        });
+      });
+
+      alEnviar(formRegistro, errorRegistro, async function (datos) {
+        const nombre = datos.get('nombre').trim();
+        const correo = datos.get('correo').trim().toLowerCase();
+        const clave = datos.get('clave');
+        if (nombre.length < 2) {
+          errorRegistro.textContent = 'Ingresa un nombre de al menos dos caracteres.';
+          return;
+        }
+        if (clave !== datos.get('confirmar')) {
+          errorRegistro.textContent = 'Las contraseñas deben coincidir.';
+          return;
+        }
+        const sal = Array.from(crypto.getRandomValues(new Uint8Array(16)));
+        const huella = await derivarClave(clave, sal);
+        if (leerCuenta(correo)) {
+          errorRegistro.textContent = 'Ese correo ya tiene una cuenta. Inicia sesión.';
+          return;
+        }
+
+        const cuenta = { nombre, sal, huella };
+        localStorage.setItem(prefijoCuenta + correo, JSON.stringify(cuenta));
+        guardarSesion(correo, false);
+        formRegistro.reset();
+        formLogin.reset();
+        mostrarSesion(cuenta);
+        textoBienvenida.textContent = nombre + ', tu cuenta está lista. Explora las piezas hechas a mano de nuestro bazar.';
+        anuncio.open();
+      });
+
+      alEnviar(formLogin, errorLogin, async function (datos) {
+        const correo = datos.get('correo').trim().toLowerCase();
+        const cuenta = leerCuenta(correo);
+        if (!cuenta || await derivarClave(datos.get('clave'), cuenta.sal) !== cuenta.huella) {
+          errorLogin.textContent = 'El correo o la contraseña son incorrectos.';
+          return;
+        }
+
+        guardarSesion(correo, datos.has('recordar'));
+        formLogin.reset();
+        formRegistro.reset();
+        mostrarSesion(cuenta);
+        nombreSesion.focus();
+      });
+
+      document.getElementById('cerrar-sesion').addEventListener('click', function () {
+        try {
+          localStorage.removeItem(claveSesion);
+          sessionStorage.removeItem(claveSesion);
+          mostrarSesion(null);
+          cambiarModo(false);
+          estadoCuenta.textContent = 'Sesión cerrada.';
+          botonLogin.focus();
+        } catch (fallo) {
+          estadoCuenta.textContent = 'No se pudo cerrar la sesión. Inténtalo de nuevo.';
+        }
+      });
+
+      anuncio.options.onCloseEnd = function () {
+        if (window.location.hash !== '#productos') nombreSesion.focus({ preventScroll: true });
+      };
+
+      // Si la pestaña no tiene sesión, se busca la que se guardó con Recordarme.
+      try {
+        const correo = sessionStorage.getItem(claveSesion) || localStorage.getItem(claveSesion);
+        if (correo) mostrarSesion(leerCuenta(correo));
+      } catch (fallo) {
+        estadoCuenta.textContent = 'El navegador no permite recuperar tu sesión.';
+      }
+    }
   </script>
 
 </body>
 
 </html>
-
