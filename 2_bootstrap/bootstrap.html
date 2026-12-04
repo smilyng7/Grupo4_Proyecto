@@ -90,25 +90,50 @@
     </div>
   </nav>
 
-  <!-- 2. HEADER / PORTADA (Con imagen banner.png de fondo y logo recortado de 180px) -->
-  <header class="container-fluid text-white text-center py-5" id="inicio"
-    style="background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url('../1_css_propio/img/banner.png') center/cover no-repeat;">
+
+  <!-- 2. HEADER / PORTADA -->
+  <header id="inicio" class="container-fluid d-flex align-items-center text-light py-5"
+    style="min-height: 500px; background: linear-gradient(to right, rgba(20,12,8,.95), rgba(42,27,20,.80), rgba(42,27,20,.35)), url('../1_css_propio/img/banner.png') center / cover no-repeat;">
+
     <div class="container py-4">
-      <div class="d-inline-block rounded-circle border border-warning border-4 shadow mb-4 overflow-hidden"
-        style="width: 180px; height: 180px;">
-        <img src="../1_css_propio/img/logo-artesania.jpg" alt="Logo del Bazar del Runa: artesanías peruanas"
-          class="w-100 h-100 object-fit-cover" style="transform: scale(1.35);">
-      </div>
-      <h1 class="display-5 fw-bold text-warning mb-2">Bienvenido al Bazar del Runa</h1>
-      <p class="lead fw-semibold text-warning mb-3">Artesanía peruana hecha a mano</p>
-      <p class="mx-auto mb-4 col-lg-8">Piezas únicas elaboradas por artesanos de Cusco, Ayacucho y Piura.
-        Llevamos la tradición del Perú hasta tu hogar.</p>
-      <div class="d-flex flex-column flex-sm-row justify-content-center gap-3">
-        <a href="#productos" class="btn btn-warning btn-lg fw-semibold px-4">Ver productos</a>
-        <a href="#nosotros" class="btn btn-outline-light btn-lg fw-semibold px-4">Conócenos</a>
+      <div class="row">
+        <div class="col-12 col-md-9 col-lg-7 text-start">
+
+          <!-- Título principal -->
+          <h1 class="fw-bold mb-2"
+            style="font-size: clamp(1.6rem, 4vw, 2.6rem); line-height: 1.15; letter-spacing: 1px;">
+            Bienvenido al Bazar del Runa
+          </h1>
+
+          <!-- Subtítulo -->
+          <p class="fw-bold mb-3" style="color: #f2b134; font-size: 1.08rem;">
+            Artesanía peruana hecha a mano
+          </p>
+
+          <!-- Descripción -->
+          <p class="mb-4 lh-lg" style="font-size: 1rem;">
+            Piezas únicas elaboradas por artesanos de Cusco, Ayacucho y Piura.
+            Llevamos la tradición del Perú hasta tu hogar con comercio justo.
+          </p>
+
+          <!-- Botones -->
+          <div class="d-flex flex-wrap align-items-center gap-3">
+
+            <a href="#productos" class="btn fw-bold px-4 py-2" style="background-color: #f2b134; color: #2a1b14;">
+              Ver productos
+            </a>
+
+            <a href="#nosotros" class="btn btn-outline-light fw-bold px-4 py-2">
+              Conócenos
+            </a>
+
+          </div>
+
+        </div>
       </div>
     </div>
   </header>
+
 
   <!-- 3. MAIN (Sin clase container para que los fondos cubran el 100% del ancho) -->
   <main>
@@ -278,7 +303,7 @@
 
   </footer>
 
-<!-- JavaScript de Bootstrap: necesario para el menÃº colapsable y para cerrar el alert -->
+  <!-- JavaScript de Bootstrap: necesario para el menÃº colapsable y para cerrar el alert -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 
