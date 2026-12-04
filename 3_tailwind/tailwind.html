@@ -62,40 +62,40 @@
         <div class="h-[8px] bg-[#a61c28] bg-[repeating-linear-gradient(90deg,#a61c28_0,#a61c28_30px,#f2b134_30px,#f2b134_60px,#1b9aaa_60px,#1b9aaa_90px,#d6336c_90px,#d6336c_120px)]"></div>
     </nav>
 
-    <!-- 2. ENCABEZADO DE BIENVENIDA: con título, texto breve y [3] texto adaptable (sm:, md:, lg:) -->
+    <!-- 2. ENCABEZADO DE BIENVENIDA: estilo banner lateral con fondo de artesanías, sin logo circular y botones a la izquierda -->
     <header id="inicio"
-        class="bg-[#7a0f1a] bg-[linear-gradient(135deg,#7a0f1a,#a61c28_60%,#8c1d4a)] text-[#faf3e3] py-[45px] md:py-[70px] pb-[55px] md:pb-[80px] text-center">
-        <div class="w-[90%] max-w-[1100px] mx-auto">
-            <!-- Logo portada con recorte circular y scale(1.4) igual que 1_css_propio -->
-            <span class="block w-[140px] h-[140px] md:w-[200px] md:h-[200px] mx-auto mb-[18px] overflow-hidden rounded-full border-4 border-[#f2b134] shadow-[0_8px_24px_rgba(0,0,0,0.45)]">
-                <img src="../1_css_propio/img/logo-artesania.jpg" alt="Logo del Bazar del Runa: artesanías peruanas"
-                    class="block w-full h-full object-cover scale-[1.4]">
-            </span>
+        class="relative bg-[#1c120d] bg-cover bg-center text-[#faf3e3] min-h-[430px] md:min-h-[500px] flex items-center"
+        style="background-image: url('img/banner.png');">
+        <!-- Capa oscura degradada a la izquierda para máxima legibilidad al estilo editorial -->
+        <div class="absolute inset-0 bg-gradient-to-r from-[#140c08]/95 via-[#2a1b14]/80 to-[#2a1b14]/35"></div>
 
-            <!-- [3] Texto adaptable con prefijos responsive sm:, md: y lg: -->
-            <h1 class="text-[1.5rem] sm:text-[1.8rem] md:text-[2.1rem] lg:text-[2.3rem] font-bold tracking-[1px] leading-[1.2] text-[#faf3e3] mb-[6px]">
-                Bienvenido al Bazar del Runa
-            </h1>
+        <div class="relative z-10 w-[90%] max-w-[1100px] mx-auto py-[55px] md:py-[75px]">
+            <div class="max-w-[580px] text-left">
+                <!-- [3] Texto adaptable con prefijos responsive sm:, md: y lg: -->
+                <h1 class="text-[1.6rem] sm:text-[1.95rem] md:text-[2.35rem] lg:text-[2.6rem] font-extrabold tracking-[1px] leading-[1.15] text-[#faf3e3] mb-[10px]">
+                    Bienvenido al Bazar del Runa
+                </h1>
 
-            <p class="text-[0.95rem] sm:text-[1rem] md:text-[1.05rem] font-bold text-[#f2b134] max-w-[620px] mx-auto mb-[16px]">
-                Artesanía peruana hecha a mano
-            </p>
+                <p class="text-[0.95rem] sm:text-[1rem] md:text-[1.08rem] font-bold text-[#f2b134] mb-[14px]">
+                    Artesanía peruana hecha a mano
+                </p>
 
-            <p class="text-[0.9rem] sm:text-[0.95rem] md:text-[1rem] text-[#faf3e3] max-w-[620px] mx-auto mb-[14px]">
-                Piezas únicas elaboradas por artesanos de Cusco, Ayacucho y Piura.
-                Llevamos la tradición del Perú hasta tu hogar.
-            </p>
+                <p class="text-[0.9rem] sm:text-[0.95rem] md:text-[1rem] text-[#faf3e3]/95 leading-[1.65] mb-[26px]">
+                    Piezas únicas elaboradas por artesanos de Cusco, Ayacucho y Piura.
+                    Llevamos la tradición del Perú hasta tu hogar con comercio justo.
+                </p>
 
-            <!-- [4] Botones con hover: y transition -->
-            <div class="mt-[26px] flex flex-wrap justify-center">
-                <a href="#productos"
-                    class="inline-block m-[6px] mx-[8px] bg-[#f2b134] text-[#2a1b14] text-[0.85rem] font-bold tracking-[1px] py-[10px] px-[22px] rounded-[6px] border-2 border-transparent shadow-[0_3px_6px_rgba(0,0,0,0.3)] hover:bg-[#f7c45e] hover:-translate-y-[4px] hover:shadow-[0_8px_14px_rgba(0,0,0,0.4)] transition duration-300">
-                    Ver productos
-                </a>
-                <a href="#nosotros"
-                    class="inline-block m-[6px] mx-[8px] bg-transparent text-[#faf3e3] text-[0.85rem] font-bold tracking-[1px] py-[10px] px-[22px] rounded-[6px] border-2 border-[#faf3e3] hover:bg-[#faf3e3] hover:text-[#2a1b14] hover:-translate-y-[4px] hover:shadow-[0_8px_14px_rgba(0,0,0,0.4)] transition duration-300">
-                    Conócenos
-                </a>
+                <!-- [4] Botones alineados a la izquierda con hover: y transition -->
+                <div class="flex flex-wrap items-center gap-[12px]">
+                    <a href="#productos"
+                        class="inline-block bg-[#f2b134] text-[#2a1b14] text-[0.85rem] font-bold tracking-[1px] py-[11px] px-[24px] rounded-[6px] border-2 border-transparent shadow-[0_3px_6px_rgba(0,0,0,0.4)] hover:bg-[#f7c45e] hover:-translate-y-[4px] hover:shadow-[0_8px_14px_rgba(0,0,0,0.5)] transition duration-300">
+                        Ver productos
+                    </a>
+                    <a href="#nosotros"
+                        class="inline-block bg-transparent text-[#faf3e3] text-[0.85rem] font-bold tracking-[1px] py-[11px] px-[24px] rounded-[6px] border-2 border-[#faf3e3] hover:bg-[#faf3e3] hover:text-[#2a1b14] hover:-translate-y-[4px] hover:shadow-[0_8px_14px_rgba(0,0,0,0.5)] transition duration-300">
+                        Conócenos
+                    </a>
+                </div>
             </div>
         </div>
     </header>
@@ -121,7 +121,7 @@
     <!-- CONTENIDO PRINCIPAL -->
     <main class="flex-grow">
 
-        <!-- SECCIÓN NOSOTROS (rediseño moderno centrado + cuadrícula de 3 pilares manteniendo tipografía y colores exactos) -->
+        <!-- SECCIÓN NOSOTROS (rediseño centrado + cuadrícula de 3 pilares manteniendo tipografía y colores exactos) -->
         <section id="nosotros" class="bg-[#f1e4c8] py-[56px]">
             <div class="w-[90%] max-w-[1100px] mx-auto">
                 <!-- [3] Título adaptable con prefijos sm: y md: -->
