@@ -29,6 +29,10 @@
           <li><a class="white-text" href="#nosotros">Nosotros</a></li>
           <li><a class="white-text" href="#productos">Productos</a></li>
           <li><a class="white-text" href="#contacto">Contacto</a></li>
+          <li><a class="white-text modal-trigger" href="#modal-carrito"><i
+                class="material-icons left">shopping_cart</i>Carrito<span id="carrito-contador"
+                class="new badge amber darken-2 white-text" data-badge-caption="">0</span></a></li>
+          <li><a class="white-text modal-trigger" href="#modal-cuenta">Ingresar</a></li>
         </ul>
       </div>
       <!-- Divisor blanco incluido en la barra para que permanezca fijo con ella. -->
@@ -42,6 +46,10 @@
     <li><a class="teal-text text-darken-4" href="#nosotros">Nosotros</a></li>
     <li><a class="teal-text text-darken-4" href="#productos">Productos</a></li>
     <li><a class="teal-text text-darken-4" href="#contacto">Contacto</a></li>
+    <li><a class="teal-text text-darken-4 modal-trigger" href="#modal-carrito"><i
+          class="material-icons left">shopping_cart</i>Carrito<span id="carrito-contador-movil"
+          class="new badge amber darken-2 white-text" data-badge-caption="">0</span></a></li>
+    <li><a class="teal-text text-darken-4 modal-trigger" href="#modal-cuenta">Ingresar</a></li>
   </ul>
 
   <!-- 2. ENCABEZADO DE BIENVENIDA: presenta la marca, el mensaje principal y accesos a productos y al modal. -->
@@ -149,8 +157,9 @@
               <p>Tejido a mano en Cusco con lana de alpaca, cálido y suave.</p>
             </div>
             <div class="card-action white">
-              <a href="#contacto" class="waves-effect waves-light btn teal darken-3 white-text hoverable"><i
-                  class="material-icons left">shopping_cart</i>Comprar</a>
+              <button type="button" class="waves-effect waves-light btn teal darken-3 white-text hoverable"
+                data-agregar-carrito data-producto="Chullo de alpaca" data-precio="45"><i
+                  class="material-icons left">add_shopping_cart</i>Agregar</button>
             </div>
           </article>
         </div>
@@ -166,8 +175,9 @@
               <p>Escenas tradicionales talladas y pintadas por artesanos de Ayacucho.</p>
             </div>
             <div class="card-action white">
-              <a href="#contacto" class="waves-effect waves-light btn teal darken-3 white-text hoverable"><i
-                  class="material-icons left">shopping_cart</i>Comprar</a>
+              <button type="button" class="waves-effect waves-light btn teal darken-3 white-text hoverable"
+                data-agregar-carrito data-producto="Retablo ayacuchano" data-precio="120"><i
+                  class="material-icons left">add_shopping_cart</i>Agregar</button>
             </div>
           </article>
         </div>
@@ -183,8 +193,9 @@
               <p>Vasija decorativa con el característico acabado negro pulido de Piura.</p>
             </div>
             <div class="card-action white">
-              <a href="#contacto" class="waves-effect waves-light btn teal darken-3 white-text hoverable"><i
-                  class="material-icons left">shopping_cart</i>Comprar</a>
+              <button type="button" class="waves-effect waves-light btn teal darken-3 white-text hoverable"
+                data-agregar-carrito data-producto="Cerámica de Chulucanas" data-precio="80"><i
+                  class="material-icons left">add_shopping_cart</i>Agregar</button>
             </div>
           </article>
         </div>
@@ -195,7 +206,7 @@
     <section id="contacto" class="section center-align teal darken-3 white-text">
       <h2 class="flow-text amber-text text-lighten-2">Suscríbete y recibe novedades</h2>
       <p class="orange-text text-lighten-4">Déjanos tu correo para enterarte de nuevas piezas y ofertas del bazar.</p>
-      <form action="#" method="post">
+      <form id="form-suscripcion" action="#" method="post">
         <div class="row">
           <div class="col s12 m8 offset-m2">
             <div class="row">
@@ -238,6 +249,74 @@
     </div>
   </footer>
 
+  <!-- CARRITO DEMOSTRATIVO: mantiene productos solo durante la sesión y no procesa pedidos. -->
+  <div id="modal-carrito" class="modal white grey-text text-darken-4">
+    <div class="modal-content">
+      <h4 class="teal-text text-darken-4">Tu carrito</h4>
+      <p id="carrito-vacio">Aún no agregas productos.</p>
+      <ul id="carrito-productos" class="collection"></ul>
+      <p id="carrito-total" class="teal-text text-darken-4" hidden></p>
+      <p id="carrito-aviso" class="teal-text text-darken-3" aria-live="polite"></p>
+    </div>
+    <div class="modal-footer orange lighten-5">
+      <button id="vaciar-carrito" type="button" class="waves-effect waves-light btn-flat teal-text text-darken-4"
+        disabled>Vaciar</button>
+      <button id="finalizar-compra" type="button" class="waves-effect waves-light btn teal darken-3 white-text"
+        disabled>Finalizar compra</button>
+      <a href="#!" class="modal-close waves-effect waves-light btn-flat teal-text text-darken-4">Cerrar</a>
+    </div>
+  </div>
+
+  <!-- CUENTA DEMOSTRATIVA: muestra los formularios sin autenticar ni guardar credenciales. -->
+  <div id="modal-cuenta" class="modal white grey-text text-darken-4">
+    <div class="modal-content">
+      <h4 id="cuenta-titulo" class="teal-text text-darken-4">Iniciar sesión</h4>
+      <p>Demostración académica: no se verifican cuentas ni se almacenan contraseñas.</p>
+      <p id="cuenta-aviso" class="teal-text text-darken-3" aria-live="polite"></p>
+
+      <form id="form-ingreso" action="#" method="post">
+        <div class="input-field">
+          <input type="email" id="ingreso-correo" autocomplete="email" required>
+          <label for="ingreso-correo">Correo electrónico</label>
+        </div>
+        <div class="input-field">
+          <input type="password" id="ingreso-contrasena" autocomplete="current-password" minlength="8" required>
+          <label for="ingreso-contrasena">Contraseña</label>
+        </div>
+        <button type="submit" class="waves-effect waves-light btn teal darken-3 white-text">Ingresar</button>
+        <button id="mostrar-registro" type="button" class="waves-effect waves-teal btn-flat teal-text text-darken-4">
+          Crear cuenta
+        </button>
+      </form>
+
+      <form id="form-registro" action="#" method="post" hidden>
+        <div class="input-field">
+          <input type="text" id="registro-nombre" autocomplete="name" required>
+          <label for="registro-nombre">Nombre</label>
+        </div>
+        <div class="input-field">
+          <input type="email" id="registro-correo" autocomplete="email" required>
+          <label for="registro-correo">Correo electrónico</label>
+        </div>
+        <div class="input-field">
+          <input type="password" id="registro-contrasena" autocomplete="new-password" minlength="8" required>
+          <label for="registro-contrasena">Contraseña (mínimo 8 caracteres)</label>
+        </div>
+        <div class="input-field">
+          <input type="password" id="registro-confirmacion" autocomplete="new-password" minlength="8" required>
+          <label for="registro-confirmacion">Confirma tu contraseña</label>
+        </div>
+        <button type="submit" class="waves-effect waves-light btn teal darken-3 white-text">Crear cuenta</button>
+        <button id="mostrar-ingreso" type="button" class="waves-effect waves-teal btn-flat teal-text text-darken-4">
+          Ya tengo cuenta
+        </button>
+      </form>
+    </div>
+    <div class="modal-footer orange lighten-5">
+      <a href="#!" class="modal-close waves-effect waves-light btn-flat teal-text text-darken-4">Cerrar</a>
+    </div>
+  </div>
+
   <!-- COMPONENTE MODAL: se abre desde el enlace "Conócenos" y se inicializa con Materialize. -->
   <div id="modal-nosotros" class="modal white grey-text text-darken-4">
     <div class="modal-content">
@@ -252,9 +331,176 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
   <script>
-    // AutoInit activa los componentes declarados con clases de Materialize, incluido el modal y el menú lateral.
+    // AutoInit activa los componentes de Materialize; carrito y cuenta son demostrativos.
     document.addEventListener('DOMContentLoaded', function () {
       M.AutoInit();
+
+      const formularioSuscripcion = document.getElementById('form-suscripcion');
+      formularioSuscripcion.addEventListener('submit', function (evento) {
+        evento.preventDefault();
+        M.toast({
+          html: '¡Gracias por suscribirte! Recibirás novedades, piezas y ofertas del Bazar del Runa.',
+          classes: 'teal darken-4',
+          displayLength: 6000
+        });
+        formularioSuscripcion.reset();
+      });
+
+      const formularioIngreso = document.getElementById('form-ingreso');
+      const formularioRegistro = document.getElementById('form-registro');
+      const tituloCuenta = document.getElementById('cuenta-titulo');
+      const avisoCuenta = document.getElementById('cuenta-aviso');
+      const contrasenaRegistro = document.getElementById('registro-contrasena');
+      const confirmacionRegistro = document.getElementById('registro-confirmacion');
+
+      function mostrarFormularioCuenta(registro) {
+        formularioIngreso.hidden = registro;
+        formularioRegistro.hidden = !registro;
+        tituloCuenta.textContent = registro ? 'Crear cuenta' : 'Iniciar sesión';
+        avisoCuenta.textContent = '';
+      }
+
+      document.getElementById('mostrar-registro').addEventListener('click', function () {
+        mostrarFormularioCuenta(true);
+      });
+      document.getElementById('mostrar-ingreso').addEventListener('click', function () {
+        mostrarFormularioCuenta(false);
+      });
+
+      function validarConfirmacionContrasena() {
+        confirmacionRegistro.setCustomValidity(
+          contrasenaRegistro.value === confirmacionRegistro.value ? '' : 'Las contraseñas no coinciden.'
+        );
+      }
+
+      contrasenaRegistro.addEventListener('input', validarConfirmacionContrasena);
+      confirmacionRegistro.addEventListener('input', validarConfirmacionContrasena);
+
+      formularioIngreso.addEventListener('submit', function (evento) {
+        evento.preventDefault();
+        avisoCuenta.textContent = 'Formulario válido. Esta demostración no autentica la cuenta.';
+        formularioIngreso.reset();
+      });
+
+      formularioRegistro.addEventListener('submit', function (evento) {
+        evento.preventDefault();
+        avisoCuenta.textContent =
+          'Registro de demostración completado; no se creó una cuenta real ni se guardó la contraseña.';
+        formularioRegistro.reset();
+        confirmacionRegistro.setCustomValidity('');
+      });
+
+      const carrito = new Map();
+      const listaProductos = document.getElementById('carrito-productos');
+      const mensajeVacio = document.getElementById('carrito-vacio');
+      const totalCarrito = document.getElementById('carrito-total');
+      const avisoCarrito = document.getElementById('carrito-aviso');
+      const botonVaciar = document.getElementById('vaciar-carrito');
+      const botonFinalizar = document.getElementById('finalizar-compra');
+      const contadores = [
+        document.getElementById('carrito-contador'),
+        document.getElementById('carrito-contador-movil')
+      ];
+
+      function crearBoton(texto, etiqueta, accion) {
+        const boton = document.createElement('button');
+        boton.type = 'button';
+        boton.className = 'btn-small waves-effect waves-light teal darken-3';
+        boton.textContent = texto;
+        boton.setAttribute('aria-label', etiqueta);
+        boton.addEventListener('click', accion);
+        return boton;
+      }
+
+      function actualizarCarrito() {
+        listaProductos.textContent = '';
+        avisoCarrito.textContent = '';
+        let cantidadTotal = 0;
+        let precioTotal = 0;
+
+        carrito.forEach(function (producto, nombre) {
+          cantidadTotal += producto.cantidad;
+          precioTotal += producto.precio * producto.cantidad;
+
+          const elemento = document.createElement('li');
+          elemento.className = 'collection-item';
+          const fila = document.createElement('div');
+          fila.className = 'row valign-wrapper';
+
+          const detalle = document.createElement('div');
+          detalle.className = 'col s7';
+          const nombreProducto = document.createElement('strong');
+          nombreProducto.textContent = nombre;
+          const precioUnitario = document.createElement('span');
+          precioUnitario.className = 'grey-text text-darken-1';
+          precioUnitario.textContent = 'S/ ' + producto.precio.toFixed(2) + ' c/u';
+          detalle.appendChild(nombreProducto);
+          detalle.appendChild(document.createElement('br'));
+          detalle.appendChild(precioUnitario);
+
+          const acciones = document.createElement('div');
+          acciones.className = 'col s5 right-align';
+          const subtotal = document.createElement('strong');
+          subtotal.textContent = 'S/ ' + (producto.precio * producto.cantidad).toFixed(2);
+          const controles = document.createElement('div');
+          controles.className = 'section';
+          controles.appendChild(crearBoton('-', 'Quitar una unidad de ' + nombre, function () {
+            if (producto.cantidad === 1) {
+              carrito.delete(nombre);
+            } else {
+              producto.cantidad -= 1;
+            }
+            actualizarCarrito();
+          }));
+          const cantidad = document.createElement('span');
+          cantidad.className = 'grey-text text-darken-4';
+          cantidad.textContent = ' ' + producto.cantidad + ' ';
+          controles.appendChild(cantidad);
+          controles.appendChild(crearBoton('+', 'Agregar una unidad de ' + nombre, function () {
+            producto.cantidad += 1;
+            actualizarCarrito();
+          }));
+          acciones.appendChild(subtotal);
+          acciones.appendChild(controles);
+          fila.appendChild(detalle);
+          fila.appendChild(acciones);
+          elemento.appendChild(fila);
+          listaProductos.appendChild(elemento);
+        });
+
+        contadores.forEach(function (contador) {
+          contador.textContent = String(cantidadTotal);
+        });
+        mensajeVacio.hidden = carrito.size > 0;
+        totalCarrito.hidden = carrito.size === 0;
+        totalCarrito.textContent = 'Total: S/ ' + precioTotal.toFixed(2);
+        botonVaciar.disabled = carrito.size === 0;
+        botonFinalizar.disabled = carrito.size === 0;
+      }
+
+      document.querySelectorAll('[data-agregar-carrito]').forEach(function (boton) {
+        boton.addEventListener('click', function () {
+          const nombre = boton.dataset.producto;
+          const producto = carrito.get(nombre) || {
+            precio: Number(boton.dataset.precio),
+            cantidad: 0
+          };
+          producto.cantidad += 1;
+          carrito.set(nombre, producto);
+          actualizarCarrito();
+        });
+      });
+
+      botonVaciar.addEventListener('click', function () {
+        carrito.clear();
+        actualizarCarrito();
+      });
+
+      botonFinalizar.addEventListener('click', function () {
+        avisoCarrito.textContent = 'Simulación académica: no se procesan pedidos ni pagos.';
+      });
+
+      actualizarCarrito();
     });
   </script>
 </body>
