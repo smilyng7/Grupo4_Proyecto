@@ -8,12 +8,12 @@
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
   <link rel="icon" type="image/jpeg" href="img/logo-artesania.jpg">
 </head>
-<body class="amber lighten-5 black-text">
+<body class="grey lighten-5 black-text">
 
   <!-- En móviles, el menú lateral se activa con sidenav-trigger; en pantallas mayores se muestran los enlaces de la barra. -->
-  <nav class="black">
+  <nav class="red darken-4">
     <div class="nav-wrapper container">
-      <a href="#inicio" class="brand-logo amber-text text-lighten-2">Bazar del Runa</a>
+      <a href="#inicio" class="brand-logo white-text">Bazar del Runa</a>
       <a href="#" data-target="menu-movil" class="sidenav-trigger" aria-label="Abrir menú">
         <i class="material-icons">menu</i>
       </a>
@@ -33,99 +33,102 @@
     <li><a class="red-text text-darken-4" href="#contacto">Contacto</a></li>
   </ul>
 
-  <header id="inicio" class="section red darken-4 center-align">
+  <header id="inicio" class="section red lighten-5 center-align">
     <div class="container">
-      <h1 class="flow-text amber-text text-lighten-2">Bienvenido al Bazar del Runa</h1>
-      <p class="flow-text amber-text text-lighten-4">Artesanía peruana hecha a mano</p>
-      <p class="white-text">Piezas únicas elaboradas por artesanos de Cusco, Ayacucho y Piura. Llevamos la tradición del Perú hasta tu hogar.</p>
-      <a href="#productos" class="waves-effect waves-light btn amber darken-2 black-text">Ver productos</a>
-      <a href="#modal-nosotros" class="waves-effect waves-light btn white red-text text-darken-4 modal-trigger">Conócenos</a>
+      <h1 class="flow-text red-text text-darken-4">Bienvenido al Bazar del Runa</h1>
+      <p class="flow-text red-text text-darken-2">Artesanía peruana hecha a mano</p>
+      <p class="black-text">Piezas únicas elaboradas por artesanos de Cusco, Ayacucho y Piura. Llevamos la tradición del Perú hasta tu hogar.</p>
+      <a href="#productos" class="waves-effect waves-light btn red darken-4 white-text hoverable">Ver productos</a>
+      <a href="#modal-nosotros" class="waves-effect waves-light btn white red-text text-darken-4 modal-trigger hoverable">Conócenos</a>
     </div>
   </header>
 
   <main class="container">
-    <section id="nosotros" class="section card-panel white z-depth-1">
-      <h2 class="flow-text black-text">Quiénes somos</h2>
+    <section id="nosotros" class="section card-panel white z-depth-1 hoverable">
+      <h2 class="flow-text red-text text-darken-4">Quiénes somos</h2>
       <p>En quechua, <strong>runa</strong> significa «persona». Ese es el corazón de nuestro bazar: detrás de cada chullo, cada retablo y cada vasija hay manos, familias y una historia.</p>
       <p>Trabajamos directamente con talleres de Cusco, Ayacucho y Piura, apoyando el comercio justo y la tradición artesanal peruana.</p>
     </section>
 
-    <section id="productos" class="section">
-      <h2 class="flow-text black-text">Nuestros productos</h2>
+    <section id="productos" class="section card-panel white z-depth-1">
+      <h2 class="flow-text red-text text-darken-4">Nuestros productos</h2>
       <!-- La rejilla usa 12 columnas en móvil (s12) y 4 en pantallas medianas (m4), para mostrar tres tarjetas por fila. -->
       <div class="row">
         <div class="col s12 m4">
           <!-- card-content contiene la información; card-action agrupa la acción de compra. -->
-          <article class="card hoverable z-depth-2 red lighten-5">
+          <article class="card medium hoverable z-depth-2 red lighten-5 black-text">
             <div class="card-image">
               <img class="responsive-img" src="../1_css_propio/img/chullo-alpaca.jpg" alt="Chullo de alpaca tejido a mano">
             </div>
             <div class="card-content">
               <span class="card-title">Chullo de alpaca</span>
-              <p class="amber-text text-darken-4"><strong>S/ 45.00</strong></p>
+              <p class="red-text text-darken-4"><strong>S/ 45.00</strong></p>
               <p>Tejido a mano en Cusco con lana de alpaca, cálido y suave.</p>
             </div>
             <div class="card-action">
-              <a href="#contacto" class="waves-effect waves-light btn red darken-3">Comprar</a>
+              <a href="#contacto" class="waves-effect waves-light btn red darken-4 white-text hoverable">Comprar</a>
             </div>
           </article>
         </div>
 
         <div class="col s12 m4">
-          <article class="card hoverable z-depth-2 amber lighten-5">
+          <article class="card medium hoverable z-depth-2 white black-text">
             <div class="card-image">
               <img class="responsive-img" src="../1_css_propio/img/retablo.jpg" alt="Retablo ayacuchano">
             </div>
             <div class="card-content">
               <span class="card-title">Retablo ayacuchano</span>
-              <p class="amber-text text-darken-4"><strong>S/ 120.00</strong></p>
+              <p class="red-text text-darken-4"><strong>S/ 120.00</strong></p>
               <p>Escenas tradicionales talladas y pintadas por artesanos de Ayacucho.</p>
             </div>
             <div class="card-action">
-              <a href="#contacto" class="waves-effect waves-light btn red darken-3">Comprar</a>
+              <a href="#contacto" class="waves-effect waves-light btn red darken-4 white-text hoverable">Comprar</a>
             </div>
           </article>
         </div>
 
         <div class="col s12 m4">
-          <article class="card hoverable z-depth-2 grey lighten-4">
+          <article class="card medium hoverable z-depth-2 grey lighten-4 black-text">
             <div class="card-image">
               <img class="responsive-img" src="../1_css_propio/img/ceramica.jpg" alt="Cerámica de Chulucanas">
             </div>
             <div class="card-content">
               <span class="card-title">Cerámica de Chulucanas</span>
-              <p class="amber-text text-darken-4"><strong>S/ 80.00</strong></p>
+              <p class="red-text text-darken-4"><strong>S/ 80.00</strong></p>
               <p>Vasija decorativa con el característico acabado negro pulido de Piura.</p>
             </div>
             <div class="card-action">
-              <a href="#contacto" class="waves-effect waves-light btn red darken-3">Comprar</a>
+              <a href="#contacto" class="waves-effect waves-light btn red darken-4 white-text hoverable">Comprar</a>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="contacto" class="section card-panel amber lighten-5 z-depth-1">
-      <h2 class="flow-text black-text">Suscríbete y recibe novedades</h2>
-      <p>Déjanos tu correo para enterarte de nuevas piezas y ofertas del bazar.</p>
+    <section id="contacto" class="section card-panel red lighten-5 black-text z-depth-2 hoverable">
+      <h2 class="flow-text red-text text-darken-4">Suscríbete y recibe novedades</h2>
+      <p class="black-text">Déjanos tu correo para enterarte de nuevas piezas y ofertas del bazar.</p>
       <form action="#" method="post">
-        <div class="row">
-          <div class="input-field col s12 m8">
-            <input type="email" id="correo" name="correo" required>
-            <label for="correo">Correo electrónico</label>
-          </div>
-          <div class="col s12 m4">
-            <button class="waves-effect waves-light btn red darken-3" type="submit">Suscribirme</button>
+        <div class="card-panel white z-depth-1 hoverable">
+          <div class="row">
+            <div class="input-field col s12 m8">
+              <i class="material-icons prefix red-text text-darken-3" aria-hidden="true">email</i>
+              <input type="email" id="correo" name="correo" required>
+              <label class="red-text text-darken-4" for="correo">Correo electrónico</label>
+            </div>
+            <div class="col s12 m4">
+              <button class="waves-effect waves-light btn red darken-4 white-text hoverable" type="submit">Suscribirme</button>
+            </div>
           </div>
         </div>
       </form>
     </section>
   </main>
 
-  <footer class="page-footer black">
+  <footer class="page-footer red darken-4">
     <div class="container">
-      <p class="center-align amber-text text-lighten-2">Bazar del Runa · Artesanía peruana · Lima, Perú</p>
-      <p class="center-align grey-text text-lighten-4">Teléfono: (01) 555-1234 | contacto@bazardelruna.pe</p>
+      <p class="center-align white-text">Bazar del Runa · Artesanía peruana · Lima, Perú</p>
+      <p class="center-align red-text text-lighten-4">Teléfono: (01) 555-1234 | contacto@bazardelruna.pe</p>
     </div>
   </footer>
 
