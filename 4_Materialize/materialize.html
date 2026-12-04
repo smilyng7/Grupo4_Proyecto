@@ -169,7 +169,7 @@
               <h1 id="titulo-inicio"><strong>Bazar del Runa</strong></h1>
               <p class="flow-text amber-text text-lighten-3"><strong>Artesanía peruana hecha a mano</strong></p>
               <p>Textiles, cerámica y piezas que traen la tradición de nuestros talleres a tu hogar.</p>
-              <div class="section">
+              <div class="section no-pad-bot">
                 <a href="#productos" class="btn amber darken-2 brown-text text-darken-4 waves-effect waves-light z-depth-2">
                   Ver catálogo
                 </a>
@@ -307,7 +307,7 @@
         <div class="row">
           <div class="col s12 l5">
             <div class="section">
-              <h2 id="titulo-promociones" class="amber-text text-lighten-3">Promociones del bazar</h2>
+              <h2 id="titulo-promociones" class="amber-text text-lighten-3">Ofertas del bazar</h2>
               <p class="flow-text"><strong>20 % de descuento</strong> en toda la colección artesanal.</p>
               <div class="section">
                 <a href="#productos" class="btn amber darken-2 brown-text text-darken-4 waves-effect waves-light">
@@ -894,7 +894,7 @@
         </div>
 
         <div class="col s12 l7">
-          <h2 id="cuenta-titulo" class="red-text text-darken-4">Mi cuenta</h2>
+          <h2 id="cuenta-titulo" class="flow-text red-text text-darken-4"><strong>Mi cuenta</strong></h2>
           <p>Ingresa o crea una cuenta en el espacio de clientes del bazar.</p>
 
           <ul id="cuenta-pestanas" class="tabs tabs-fixed-width tabs-transparent teal darken-4 z-depth-1 no-autoinit"
@@ -1029,7 +1029,12 @@
           fondoPortada.width = ancho;
           fondoPortada.height = alto;
           contextoPortada.drawImage(imagenPortada, x, y, anchoRecorte, altoRecorte, 0, 0, ancho, alto);
-          contextoPortada.fillStyle = 'rgba(22, 13, 10, 0.48)';
+          const velo = contextoPortada.createLinearGradient(0, 0, ancho, 0);
+          velo.addColorStop(0, 'rgba(22, 13, 10, 0.33)');
+          velo.addColorStop(0.30, 'rgba(22, 13, 10, 0.50)');
+          velo.addColorStop(0.70, 'rgba(22, 13, 10, 0.50)');
+          velo.addColorStop(1, 'rgba(22, 13, 10, 0.33)');
+          contextoPortada.fillStyle = velo;
           contextoPortada.fillRect(0, 0, ancho, alto);
         }
 
